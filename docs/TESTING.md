@@ -18,3 +18,9 @@ The automated suite checks shipped JavaScript syntax, settings defaults, exercis
 - Inspect the browser console for errors.
 
 Record the browser version, extension version, page type and outcome. Do not report untested cases as passing.
+
+## Additional regression coverage
+
+The content fixtures check malformed settings, focus-pause races, native calculator notice recognition and proxy lifecycle. The CSS contract test protects native calculator visibility when the proxy is absent. Popup fixtures check preference normalization and write ordering. Packaging tests cover missing assets, archive reproducibility and byte-for-byte verification. Documentation checks resolve relative links and validate the standalone SVG metadata.
+
+These checks are not evidence of visual correctness in a live browser. Confirm the real Khan Academy controls and accessibility tree separately.
