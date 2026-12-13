@@ -43,3 +43,45 @@ html[data-km-enable-rewards]:has([data-testid="content-panel-wrapper"])
   display: none !important;
 }
 /* Keep exercise footer, progress, calculator, drawing area and answer controls. */
+
+/* Full exercise focus: hide the title/share header, not the global header. */
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] header:has([data-testid="content-library-content-title"]),
+html[data-km-enable-navigation] header:has([data-testid="content-library-content-title"]):not(:has([data-testid="header-logo"],[data-testid="exercise-check-answer"])),
+html[data-km-enable-navigation] [data-testid="content-library-content-title"] {
+  display: none !important;
+}
+/* Take the actual sidebar out of layout even if its contents are collapsed.
+   Match the observed sidebar controls, never a branch containing the exercise. */
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"])
+  :is(div,aside,section):has([data-testid="course-previous-nav"]):has([data-testid="course-next-nav"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="exercise-check-answer"],[data-testid="header-logo"],[data-testid="content-library-footer"])),
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"])
+  :is(div,aside,section):has([data-testid="sidebar-close"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="exercise-check-answer"],[data-testid="header-logo"],[data-testid="content-library-footer"])) {
+  display: none !important;
+}
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"])
+  [data-testid="content-panel-wrapper"] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  grid-column: 1 / -1 !important;
+}
+/* Enlarge the exercise panel without scaling the global header.
+   CSS zoom preserves normal layout flow; footer stays at its original scale. */
+html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
+  [data-testid="content-library-content-panel"] {
+  zoom: 1.25;
+}
+html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
+  [data-testid="content-library-content-panel"] [data-testid="content-library-footer"] {
+  zoom: 0.8;
+}
+@media (max-width: 800px) {
+  html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
+    [data-testid="content-library-content-panel"],
+  html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
+    [data-testid="content-library-content-panel"] [data-testid="content-library-footer"] {
+    zoom: 1;
+  }
+}
