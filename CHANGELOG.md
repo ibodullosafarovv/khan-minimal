@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Correct TypeScript DOM iterable configuration and avoid a popup browser-global naming conflict.
+- Add dependency-free regression checks for settings, width, manifest assets and release metadata.
+- Document browser testing and release packaging. Full build and test execution pending.
+
 ## 1.6.8 — 2026-12-13
 - Match floating calculator typography to the native calculator label's computed font properties instead of using system-ui.
 - Preserve proxy click behavior and positioning. Live rendering remains unverified.
