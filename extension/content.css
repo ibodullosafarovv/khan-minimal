@@ -8,3 +8,20 @@ html[data-km-enable-recommendations] [data-km-recommendations] { display: none !
 html[data-km-enable-illustrations] [data-km-illustrations] { display: none !important; }
 /* Conservative spacing: only explicit page-level containers, never question internals. */
 html[data-km-enable-spacing] main,html[data-km-enable-spacing] [role="main"] { padding-block-start: min(24px, 2vw) !important; }
+
+/* Exact selectors observed in the live Khan Academy unit-test DOM.
+   Scope global navigation to the Explore menu, never lesson navigation. */
+html[data-km-enable-donations] [data-testid="header-donate-link"],
+html[data-km-enable-navigation] nav[role="navigation"]:has([data-testid="learn-menu-dropdown"]),
+html[data-km-enable-navigation] [data-testid="navbar-search-button"],
+html[data-km-enable-navigation] [data-testid="header-logo"],
+html[data-km-enable-navigation] [data-testid="user-dropdown"],
+html[data-km-enable-navigation] [data-testid="mobile-search-button"],
+html[data-km-enable-navigation] [data-testid="mobile-header-menu-button"],
+html[data-km-enable-navigation] [data-testid="responsive-nav-menu"],
+html[data-km-enable-navigation] [data-testid="share-to-teams-button"],
+html[data-km-enable-rewards] [data-testid="level-skills-to-proficient"] {
+  display: none !important;
+}
+/* Never target content-library-footer, progress-wrapper, exercise controls,
+   drawing-area, desmos-calculator, or course previous/next navigation. */
