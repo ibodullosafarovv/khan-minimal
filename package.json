@@ -1,1 +1,1 @@
-{"name":"khan-minimal","version":"1.6.5","private":true,"scripts":{"build":"tsc -p tsconfig.json --outFile extension/content.js && tsc --strict --target ES2020 --module none --outFile extension/popup.js src/shared.ts src/popup.ts"},"devDependencies":{"typescript":"^5.8.3"}}
+{"name":"khan-minimal","version":"1.6.6","private":true,"scripts":{"build":"tsc -p tsconfig.json --outFile extension/content.js && tsc --strict --target ES2020 --module none --outFile extension/popup.js src/shared.ts src/popup.ts"},"devDependencies":{"typescript":"^5.8.3"}}

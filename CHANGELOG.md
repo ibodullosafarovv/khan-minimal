@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.6 — 2026-12-13
+- Introduce a body-level floating calculator proxy forwarding clicks to the native button, with label and disabled-state synchronization.
+- Restore white detail in the green logo icon without recoloring the navy wordmark.
+- Native calculator availability remains authoritative; browser and build verification pending.
+
 ## 1.6.5 — 2026-12-13
 - Remove whole-logo monochrome filter; recolor explicit white SVG fills only.
 - Restore native calculator button placement and remove unreliable conditional hiding pending live verification.

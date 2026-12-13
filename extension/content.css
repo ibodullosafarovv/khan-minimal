@@ -383,3 +383,21 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [d
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [data-testid="desmos-calculator"] {
  pointer-events: auto !important;
 }
+
+/* v1.6.6: native calculator handler, independent floating presentation. */
+html[data-km-enable-navigation] [data-km-native-calculator] {
+ display: none !important;
+}
+#km-floating-calculator { display:none; }
+html[data-km-enable-navigation] #km-floating-calculator {
+ display:inline-flex; align-items:center; justify-content:center;
+ position:fixed; bottom:24px; left:72px; z-index:10000;
+ box-sizing:border-box; height:40px; padding:0 16px;
+ border:1px solid rgba(100,116,139,.24); border-radius:20px;
+ background:#fff; color:#1865f2; font:600 14px system-ui,sans-serif;
+ box-shadow:0 3px 16px rgba(15,23,42,.12); cursor:pointer;
+}
+html[data-km-enable-navigation] #km-floating-calculator:disabled {opacity:.5;cursor:default}
+html[data-km-enable-navigation] #km-floating-calculator:focus-visible {outline:2px solid #1865f2;outline-offset:2px}
+@media(max-width:600px){html[data-km-enable-navigation] #km-floating-calculator{bottom:150px;left:12px}}
+html[data-km-enable-navigation] [data-testid="header-logo"] svg [data-km-logo-detail] {fill:#fff !important;}

@@ -37,6 +37,8 @@ function mark(el, key) { if (safe(el, key))
     el.setAttribute('data-km-' + key, ''); }
 function scan() {
     markCalculatorUI();
+    syncCalculatorProxy();
+    syncLogoIcon();
     for (const [key] of features)
         document.querySelectorAll(`[data-km-${key}]`).forEach(el => el.removeAttribute(`data-km-${key}`));
     for (const [key, selector] of Object.entries(rules))
@@ -58,11 +60,11 @@ function apply() {
  document.documentElement.style.setProperty('--km-exercise-width',normalizeWidth(settings.exerciseWidth)+'px');
  for (const [key] of features)
     document.documentElement.toggleAttribute('data-km-enable-' + key, settings.enabled && settings[key]); if (settings.enabled)
-    scan(); }
+    scan(); else syncCalculatorProxy(); }
 let timer;
 const observer = new MutationObserver(() => { if (!settings.enabled)
     return; clearTimeout(timer); timer = setTimeout(scan, 100); });
-chrome.storage.local.get('settings', data => { settings = { ...defaults, ...data.settings }; apply(); observer.observe(document.body, { childList: true, subtree: true }); });
+chrome.storage.local.get('settings', data => { settings = { ...defaults, ...data.settings }; apply(); observer.observe(document.body, { childList: true, subtree: true, characterData: true }); });
 chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.settings) {
     settings = { ...defaults, ...changes.settings.newValue };
     apply();
@@ -91,4 +93,47 @@ function markCalculatorUI() {
  const header = panel.querySelector('header:has([data-testid="content-library-content-title"])');
  const next = header?.nextElementSibling;
  if (next?.matches('hr,[role="separator"]')) next.setAttribute('data-km-top-divider','');
+}
+
+/* A body-level proxy avoids the native exercise scroll/zoom stacking context. */
+function syncCalculatorProxy() {
+ const active = settings.enabled && settings.navigation;
+ const panel = document.querySelector('[data-testid="content-library-content-panel"]');
+ const native = panel?.querySelector('button[data-km-calculator-toggle]');
+ let proxy = document.querySelector('#km-floating-calculator');
+ if (!active || !panel || !native || !panel.querySelector('[data-testid="exercise-check-answer"]') && !document.querySelector('[data-testid="exercise-check-answer"]')) {
+  proxy?.remove();
+  document.querySelectorAll('[data-km-native-calculator]').forEach(el=>el.removeAttribute('data-km-native-calculator'));
+  return;
+ }
+ if (!proxy) {
+  proxy=document.createElement('button');
+  proxy.id='km-floating-calculator';
+  proxy.setAttribute('type','button');
+  proxy.addEventListener('click',()=>{
+   const target=document.querySelector('[data-testid="content-library-content-panel"] button[data-km-calculator-toggle]');
+   if(target && !target.disabled){target.click();requestAnimationFrame(()=>{markCalculatorUI();syncCalculatorProxy();});}
+  });
+  document.body.appendChild(proxy);
+ }
+ document.querySelectorAll('[data-km-native-calculator]').forEach(el=>{if(el!==native)el.removeAttribute('data-km-native-calculator');});
+ native.setAttribute('data-km-native-calculator','');
+ const label=(native.textContent||'Calculator').trim();
+ if(proxy.textContent!==label)proxy.textContent=label;
+ proxy.disabled=native.disabled||native.getAttribute('aria-disabled')==='true';
+ proxy.setAttribute('aria-expanded',String(/^Hide Calculator$/i.test(label)));
+}
+/* Mark only small white-painted shapes in the left icon; wordmark stays navy. */
+function syncLogoIcon() {
+ const svg=document.querySelector('[data-testid="header-logo"] svg');
+ if(!svg)return;
+ const rect=svg.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ for(const shape of svg.querySelectorAll('path,circle,ellipse,polygon,rect')){
+  const r=shape.getBoundingClientRect();
+  const fill=(shape.getAttribute('fill')||'').toLowerCase();
+  const white= /^(#fff|#ffffff|white|rgb\(255,\s*255,\s*255\))$/.test(fill);
+  const icon=r.width>0&&r.height>0&&r.right<=rect.left+Math.min(rect.height*1.25,rect.width*.25)+1;
+  shape.toggleAttribute('data-km-logo-detail',white&&icon);
+ }
 }
