@@ -73,7 +73,9 @@ npm run build
 
 After building, reload the extension and refresh the target page.
 
-Run `npm test` to check the bundled scripts, settings, manifest and release metadata, or `npm run check` to build and test together. See the [browser verification guide](docs/TESTING.md) and [release checklist](docs/RELEASING.md).
+Run `npm test` to check the bundled scripts, settings, manifest and release metadata, or `npm run check` to build and test together. See the [browser verification guide](docs/TESTING.md), [architecture](docs/ARCHITECTURE.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release checklist](docs/RELEASING.md).
+
+Run `npm run package` to build the versioned extension ZIP (requires `zip`). Successful [GitHub Actions runs](https://github.com/ibodullosafarovv/khan-minimal/actions) also publish an extension archive.
 
 ## Privacy & permissions
 
