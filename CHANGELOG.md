@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4 — 2026-12-13
+- Center short exercises vertically within the content panel using flex auto margins, retaining top alignment on short viewports.
+- Live layout and long-question scrolling remain to be verified.
+
 ## 1.4.3 — 2026-12-13
 - Suppress structural exercise panel focus outlines while retaining interactive control focus indicators.
 - Reduce exercise zoom from 125% to 110%; adjust inverse zoom for floating controls.
