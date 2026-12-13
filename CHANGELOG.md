@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.4.0 — 2026-12-13
+- Replace full-width exercise footer styling with floating controls.
+- Synchronize manifest, package metadata and popup version.
+- Live positioning and calculator clipping remain unverified.
+
+## Retrospective milestones
+These describe development milestones, not separately published or tagged releases.
+
+- 1.3.0: Floating exercise progress, relocated calculator, hidden drawing tools.
+- 1.2.0: Larger exercises; remove exercise title and sharing controls.
+- 1.1.0: Minimal global header, sidebar and streak banner cleanup.
+- 1.0.1: Correct selectors using observed Khan Academy DOM.
+- 1.0.0: Initial TypeScript Manifest V3 extension.
+
+## Versioning policy
+Use semantic versioning: patch for fixes, minor for compatible features, major for breaking changes. Synchronize extension/manifest.json, package.json and the popup version display; document each release here. Tag releases as vX.Y.Z. Record verification limitations accurately.
