@@ -1,0 +1,10 @@
+html[data-km-enable-donations] [data-km-donations] { display: none !important; }
+html[data-km-enable-comments] [data-km-comments] { display: none !important; }
+html[data-km-enable-rewards] [data-km-rewards] { display: none !important; }
+html[data-km-enable-navigation] [data-km-navigation] { display: none !important; }
+html[data-km-enable-footer] [data-km-footer] { display: none !important; }
+html[data-km-enable-khanmigo] [data-km-khanmigo] { display: none !important; }
+html[data-km-enable-recommendations] [data-km-recommendations] { display: none !important; }
+html[data-km-enable-illustrations] [data-km-illustrations] { display: none !important; }
+/* Conservative spacing: only explicit page-level containers, never question internals. */
+html[data-km-enable-spacing] main,html[data-km-enable-spacing] [role="main"] { padding-block-start: min(24px, 2vw) !important; }
