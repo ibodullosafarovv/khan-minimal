@@ -15,9 +15,11 @@ function packageExtension(options={}){
  const manifest=JSON.parse(fs.readFileSync(path.join(extension,'manifest.json'),'utf8'));
  if(!/^\d+\.\d+\.\d+$/.test(manifest.version))throw Error('Invalid manifest version');
  const files=packageFiles(manifest);
+ // Validate the entire allowlist before opening or replacing any output archive.
  for(const file of files){
   if(typeof file!=='string'||!file||file.startsWith('-')||file.includes('\\')||path.isAbsolute(file)||file.split('/').includes('..'))throw Error('Unsafe extension asset: '+file);
   const full=path.join(extension,file);
+  if(!fs.existsSync(full))throw Error('Missing extension asset: '+file);
   if(!fs.lstatSync(full).isFile()||!fs.realpathSync(full).startsWith(fs.realpathSync(extension)+path.sep))throw Error('Not a regular extension asset: '+file);
  }
  const dest=path.resolve(options.outputDir||path.join(project,'artifacts'));
