@@ -73,6 +73,8 @@ npm run build
 
 After building, reload the extension and refresh the target page.
 
+Run `npm test` to check the bundled scripts, settings, manifest and release metadata, or `npm run check` to build and test together. See the [browser verification guide](docs/TESTING.md) and [release checklist](docs/RELEASING.md).
+
 ## Privacy & permissions
 
 - Uses Chrome local storage for preferences.
