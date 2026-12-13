@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2 — 2026-12-13
+- Normalize floating control height and spacing; prevent Skip/Check overlap.
+- Suppress mouse-only exercise panel focus outlines while preserving keyboard focus.
+- Live rendering remains unverified.
+
 ## 1.4.1 — 2026-12-13
 - Add original green-on-graphite focus icon in four Chrome sizes and display it in the popup.
 - Synchronize version metadata.
