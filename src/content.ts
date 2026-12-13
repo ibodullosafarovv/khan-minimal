@@ -82,12 +82,12 @@ function syncCalculatorProxy() {
   proxy.setAttribute('type','button');
   proxy.addEventListener('click',()=>{
    const target=document.querySelector<HTMLButtonElement>('[data-testid="content-library-content-panel"] button[data-km-calculator-toggle]');
-   if(target && !target.disabled){target.click();requestAnimationFrame(()=>{markCalculatorUI();syncCalculatorProxy();});}
+   if(target && !target.disabled && target.getAttribute('aria-disabled')!=='true'){target.click();requestAnimationFrame(()=>{markCalculatorUI();syncCalculatorProxy();});}
   });
   document.body.appendChild(proxy);
  }
- document.querySelectorAll('[data-km-native-calculator]').forEach(el=>{if(el!==native)el.removeAttribute('data-km-native-calculator');});
- native.setAttribute('data-km-native-calculator','');
+ document.querySelectorAll('[data-km-native-calculator]').forEach(el=>{if(!panel.contains(el)||!el.hasAttribute('data-km-calculator-toggle'))el.removeAttribute('data-km-native-calculator');});
+ panel.querySelectorAll('[data-km-calculator-toggle]').forEach(el=>el.setAttribute('data-km-native-calculator',''));
  const label=(native.textContent||'Calculator').trim();
  if(proxy.textContent!==label)proxy.textContent=label;
  proxy.disabled=native.disabled||native.getAttribute('aria-disabled')==='true';

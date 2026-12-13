@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.7 — 2026-12-13
+- Remove obsolete calculator positioning and display overrides that compete with the proxy.
+- Hide all marked native calculator toggles while the proxy is active and respect native disabled state.
+- Live behavior remains unverified.
+
 ## 1.6.6 — 2026-12-13
 - Introduce a body-level floating calculator proxy forwarding clicks to the native button, with label and disabled-state synchronization.
 - Restore white detail in the green logo icon without recoloring the navy wordmark.

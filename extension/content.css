@@ -129,22 +129,13 @@ html[data-km-enable-navigation] [data-km-calculator-notice],
 html[data-km-enable-navigation] [data-km-top-divider] {
  display: none !important;
 }
-html[data-km-enable-navigation] [data-km-calculator-toggle] {
- position: fixed !important;
- inset-inline-start: 20px !important;
- bottom: 16px !important;
- z-index: 12 !important;
- border-radius: 999px !important;
- padding: 8px 16px !important;
- background: Canvas !important;
- box-shadow: 0 3px 14px rgba(15,23,42,.10) !important;
-}
+
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > hr:first-of-type,
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > [role="separator"]:first-of-type {
  display: none !important;
 }
 @media (max-width: 600px) {
- html[data-km-enable-navigation] [data-km-calculator-toggle] { bottom: 80px !important; inset-inline-start: 8px !important; }
+ 
 }
 
 /* Floating bottom controls, no full-width painted footer.
@@ -185,12 +176,7 @@ html[data-km-enable-navigation] [data-testid="start-over-button"] {
  bottom: 24px !important;
  z-index: 15 !important;
 }
-html[data-km-enable-navigation] [data-km-calculator-toggle] {
- position: fixed !important;
- inset-inline-start: 76px !important;
- bottom: 24px !important;
- z-index: 16 !important;
-}
+
 html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
  position: fixed !important;
  inset-inline-end: 144px !important;
@@ -210,7 +196,7 @@ html[data-km-enable-navigation] [data-testid="exercise-check-answer"] {
  }
 }
 @media (max-width: 600px) {
- html[data-km-enable-navigation] [data-km-calculator-toggle] { bottom: 150px !important; inset-inline-start: 12px !important; }
+ 
 }
 
 /* v1.4.2: consistent floating controls. Keep keyboard focus visible. */
@@ -221,7 +207,7 @@ html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-
  outline: 2px solid #1865f2 !important;
  outline-offset: -2px !important;
 }
-html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"],[data-km-calculator-toggle], [data-testid="content-library-footer"] [data-testid="progress-wrapper"]) {
+html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"], [data-testid="content-library-footer"] [data-testid="progress-wrapper"]) {
  box-sizing: border-box !important;
  height: 40px !important;
  min-height: 40px !important;
@@ -246,16 +232,9 @@ html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
  width: 76px !important; min-width: 76px !important;
  inset-inline-end: 152px !important; bottom: 24px !important;
 }
-html[data-km-enable-navigation] [data-km-calculator-toggle] {
- zoom: 1;
- inset-inline-start: 72px !important;
- bottom: 24px !important;
- padding-inline: 16px !important;
-}
+
 @media (min-width: 801px) {
- html[data-km-enable-navigation][data-km-enable-spacing] [data-testid="content-library-content-panel"] [data-km-calculator-toggle] {
- zoom: .9090909091 !important;
- }
+ 
 }
 @media (max-width: 1000px) {
  html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
@@ -263,7 +242,7 @@ html[data-km-enable-navigation] [data-km-calculator-toggle] {
  }
 }
 @media (max-width: 600px) {
- html[data-km-enable-navigation] [data-km-calculator-toggle] {bottom: 150px !important; inset-inline-start: 12px !important;}
+ 
 }
 
 /* v1.4.3: suppress only structural exercise-panel focus rings.
@@ -372,14 +351,7 @@ html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(
 
 /* Restore native calculator placement and avoid clipping its open panel.
    The native button remains in flow with its original event handler. */
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [data-km-calculator-toggle] {
- position: static !important;
- inset: auto !important;
- transform: none !important;
- zoom: 1 !important;
- z-index: auto !important;
- margin-block: 12px !important;
-}
+
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [data-testid="desmos-calculator"] {
  pointer-events: auto !important;
 }
@@ -401,3 +373,8 @@ html[data-km-enable-navigation] #km-floating-calculator:disabled {opacity:.5;cur
 html[data-km-enable-navigation] #km-floating-calculator:focus-visible {outline:2px solid #1865f2;outline-offset:2px}
 @media(max-width:600px){html[data-km-enable-navigation] #km-floating-calculator{bottom:150px;left:12px}}
 html[data-km-enable-navigation] [data-testid="header-logo"] svg [data-km-logo-detail] {fill:#fff !important;}
+
+/* Native controls are hidden only while a working proxy is mounted. */
+html[data-km-enable-navigation]:has(#km-floating-calculator) [data-testid="content-library-content-panel"] [data-km-native-calculator] {
+ display: none !important;
+}
