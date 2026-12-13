@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 — 2026-12-13
+- Cap the centered exercise reading column at 640 CSS pixels, with responsive width on smaller screens.
+- Keep exercise zoom and floating controls unchanged. Live rendering pending.
+
 ## 1.5.0 — 2026-12-13
 - Redesign popup with grouped controls, animated switches and filter meter.
 - Add bulk controls, initialization guard, serialized preference writes and save-error feedback.

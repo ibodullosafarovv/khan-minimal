@@ -293,3 +293,18 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .e
  margin-inline: auto !important;
  max-width: 100% !important;
 }
+
+/* v1.5.1: restore a compact reading column after the centering change.
+   Cap the observed question wrapper, not the full-width exercise shell. */
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus):not(:has([data-testid="content-library-footer"])) {
+ box-sizing: border-box !important;
+ width: min(100%, 640px) !important;
+ max-width: min(100%, 640px) !important;
+ min-width: 0 !important;
+ margin-inline: auto !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus):not(:has([data-testid="content-library-footer"])) > :has(.framework-perseus) {
+ box-sizing: border-box !important;
+ max-width: 100% !important;
+ min-width: 0 !important;
+}
