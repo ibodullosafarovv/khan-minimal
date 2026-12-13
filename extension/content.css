@@ -123,3 +123,26 @@ html[data-km-enable-navigation] [data-testid="drawing-area"] {
     border-radius: 18px !important;
   }
 }
+
+/* Calculator access stays native; move only its toggle. */
+html[data-km-enable-navigation] [data-km-calculator-notice],
+html[data-km-enable-navigation] [data-km-top-divider] {
+ display: none !important;
+}
+html[data-km-enable-navigation] [data-km-calculator-toggle] {
+ position: fixed !important;
+ inset-inline-start: 20px !important;
+ bottom: 16px !important;
+ z-index: 12 !important;
+ border-radius: 999px !important;
+ padding: 8px 16px !important;
+ background: Canvas !important;
+ box-shadow: 0 3px 14px rgba(15,23,42,.10) !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > hr:first-of-type,
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > [role="separator"]:first-of-type {
+ display: none !important;
+}
+@media (max-width: 600px) {
+ html[data-km-enable-navigation] [data-km-calculator-toggle] { bottom: 80px !important; inset-inline-start: 8px !important; }
+}
