@@ -71,11 +71,11 @@ html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"])
    CSS zoom preserves normal layout flow; footer stays at its original scale. */
 html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
   [data-testid="content-library-content-panel"] {
-  zoom: 1.25;
+  zoom: 1.1;
 }
 html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
   [data-testid="content-library-content-panel"] [data-testid="content-library-footer"] {
-  zoom: 0.8;
+  zoom: 0.9090909091;
 }
 @media (max-width: 800px) {
   html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
@@ -254,7 +254,7 @@ html[data-km-enable-navigation] [data-km-calculator-toggle] {
 }
 @media (min-width: 801px) {
  html[data-km-enable-navigation][data-km-enable-spacing] [data-testid="content-library-content-panel"] [data-km-calculator-toggle] {
- zoom: .8 !important;
+ zoom: .9090909091 !important;
  }
 }
 @media (max-width: 1000px) {
@@ -264,4 +264,16 @@ html[data-km-enable-navigation] [data-km-calculator-toggle] {
 }
 @media (max-width: 600px) {
  html[data-km-enable-navigation] [data-km-calculator-toggle] {bottom: 150px !important; inset-inline-start: 12px !important;}
+}
+
+/* v1.4.3: suppress only structural exercise-panel focus rings.
+   Interactive descendants retain their own keyboard focus indicators. */
+html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]),
+html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]):is(:focus,:focus-visible,:focus-within) {
+ outline: none !important;
+ box-shadow: none !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] :is(div,section,main,article)[tabindex="-1"]:not([role="button"],[role="radio"],[role="checkbox"],[role="textbox"]):is(:focus,:focus-visible) {
+ outline: none !important;
+ box-shadow: none !important;
 }

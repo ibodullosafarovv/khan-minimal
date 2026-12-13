@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.3 — 2026-12-13
+- Suppress structural exercise panel focus outlines while retaining interactive control focus indicators.
+- Reduce exercise zoom from 125% to 110%; adjust inverse zoom for floating controls.
+- Live rendering remains unverified.
+
 ## 1.4.2 — 2026-12-13
 - Normalize floating control height and spacing; prevent Skip/Check overlap.
 - Suppress mouse-only exercise panel focus outlines while preserving keyboard focus.
