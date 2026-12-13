@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1 — 2026-12-13
+- Style global navigation with a white background and navy text/logo using known header anchors.
+- Change the default exercise width to 820 CSS px; preserve explicitly saved preferences.
+- Live header rendering remains unverified.
+
 ## 1.6.0 — 2026-12-13
 - Add a live exercise-width slider (560–1000 CSS px, default 760) to the popup.
 - Persist width locally and retain centering and responsive bounds.

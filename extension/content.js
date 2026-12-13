@@ -10,8 +10,8 @@ const features = [
     ['illustrations', 'Decorative illustrations', 'Hide explicitly decorative images'],
     ['spacing', 'Excessive whitespace', 'Reduce oversized vertical spacing']
 ];
-const defaults = Object.assign({ enabled: true, exerciseWidth: 760 }, Object.fromEntries(features.map(([key]) => [key, true])));
-function normalizeWidth(value) {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):760;}
+const defaults = Object.assign({ enabled: true, exerciseWidth: 820 }, Object.fromEntries(features.map(([key]) => [key, true])));
+function normalizeWidth(value) {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):820;}
 let settings = { ...defaults };
 const rules = {
     donations: '[data-testid="donate-banner"],[data-testid="donation-banner"],[data-test-id="donation-banner"],[data-testid="fundraising-banner"],a[href*="/donate"]',

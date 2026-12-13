@@ -298,8 +298,8 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .e
    Cap the observed question wrapper, not the full-width exercise shell. */
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus):not(:has([data-testid="content-library-footer"])) {
  box-sizing: border-box !important;
- width: min(100%, var(--km-exercise-width, 760px)) !important;
- max-width: min(100%, var(--km-exercise-width, 760px)) !important;
+ width: min(100%, var(--km-exercise-width, 820px)) !important;
+ max-width: min(100%, var(--km-exercise-width, 820px)) !important;
  min-width: 0 !important;
  margin-inline: auto !important;
 }
@@ -307,4 +307,24 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .e
  box-sizing: border-box !important;
  max-width: 100% !important;
  min-width: 0 !important;
+}
+
+/* v1.6.1: light global navigation. Select the header using its known anchors;
+   do not recolor the course body or exercise controls. */
+html[data-km-enable-navigation] :is(header,nav,div,[role="banner"]):has([data-testid="header-logo"]):has([data-testid="learn-menu-dropdown"]):has([data-testid="user-dropdown"]):not(:has([data-testid="content-panel-wrapper"],.framework-perseus)) {
+ background: #fff !important;
+ color: #102449 !important;
+ border-color: transparent !important;
+ box-shadow: none !important;
+}
+html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-testid="learn-menu-button"],[data-testid="header-logo"],[data-testid="user-dropdown"],[data-testid="header-profile-button"],[data-testid="mobile-header-menu-button"]),
+html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-testid="header-logo"],[data-testid="user-dropdown"],[data-testid="mobile-header-menu-button"]) :is(span,svg) {
+ color: #102449 !important;
+}
+html[data-km-enable-navigation] [data-testid="header-logo"] svg {
+ color: #102449 !important;
+ fill: currentColor !important;
+}
+html[data-km-enable-navigation] [data-testid="header-logo"] svg [fill]:not([fill="none"]) {
+ fill: #102449 !important;
 }

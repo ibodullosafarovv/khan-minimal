@@ -11,7 +11,7 @@ const features = [
 ] as const;
 type Feature = typeof features[number][0];
 type Settings = Record<Feature,boolean> & {enabled:boolean;exerciseWidth:number};
-const defaults = Object.assign({enabled:true,exerciseWidth:760},Object.fromEntries(features.map(([key])=>[key,true]))) as Settings;
+const defaults = Object.assign({enabled:true,exerciseWidth:820},Object.fromEntries(features.map(([key])=>[key,true]))) as Settings;
 declare const chrome: {runtime:{lastError?:{message?:string}};storage:{local:{get:(key:string,callback:(data:{settings?:Partial<Settings>})=>void)=>void;set:(data:{settings:Settings},callback?:()=>void)=>void};onChanged:{addListener:(callback:(changes:Record<string,{newValue?:Partial<Settings>}>,area:string)=>void)=>void}}};
 
-function normalizeWidth(value:unknown):number {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):760;}
+function normalizeWidth(value:unknown):number {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):820;}
