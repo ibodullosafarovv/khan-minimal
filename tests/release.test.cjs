@@ -1,0 +1,10 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const { json, read } = require('./helpers.cjs');
+const version = json('extension/manifest.json').version;
+test('version is a three-part semantic version',()=>assert.match(version,/^\d+\.\d+\.\d+$/));
+test('package and manifest version agree',()=>assert.equal(json('package.json').version,version));
+test('popup displays the current version',()=>assert.ok(read('extension/popup.html').includes('>'+version+'<')));
+test('changelog documents the current version',()=>assert.ok(read('CHANGELOG.md').includes('## '+version+' ')));
+for(const bundle of ['content','popup']) test(bundle+' bundle parses as a classic script',()=>assert.doesNotThrow(()=>new vm.Script(read('extension/'+bundle+'.js'))));
