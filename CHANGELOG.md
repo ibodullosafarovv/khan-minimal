@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3 — 2026-12-13
+- Restore the original graphical Khan Academy logo in the native header link.
+- Apply a navy monochrome filter for contrast on white without rewriting SVG paths.
+- Live logo rendering remains unverified.
+
 ## 1.6.2 — 2026-12-13
 - Restore readable navy header branding using a text wordmark in the native logo link.
 - Remove targeted exercise dividers and soften radio-answer layout, with hover and keyboard focus styling.

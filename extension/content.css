@@ -321,23 +321,13 @@ html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-te
 html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-testid="header-logo"],[data-testid="user-dropdown"],[data-testid="mobile-header-menu-button"]) :is(span,svg) {
  color: #102449 !important;
 }
-/* Replace the white-on-navy native wordmark with a readable text wordmark.
-   The original anchor remains clickable and retains its accessible name. */
+/* v1.6.3: restore the original graphical logo and make its light
+   wordmark readable on white without altering SVG path geometry. */
 html[data-km-enable-navigation] [data-testid="header-logo"] {
- display: inline-flex !important;
- align-items: center !important;
- justify-content: center !important;
- min-width: max-content !important;
- text-decoration: none !important;
+ color: #102449 !important;
 }
-html[data-km-enable-navigation] [data-testid="header-logo"] > * {
- display: none !important;
-}
-html[data-km-enable-navigation] [data-testid="header-logo"]::after {
- content: "Khan Academy";
- color: #102449;
- font: 700 18px/1.2 system-ui, sans-serif;
- letter-spacing: -.5px;
+html[data-km-enable-navigation] [data-testid="header-logo"] :is(svg,img) {
+ filter: brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(2300%) hue-rotate(190deg) brightness(90%) contrast(95%) !important;
 }
 
 /* v1.6.2: remove worksheet dividers and give native radio options breathing room.
