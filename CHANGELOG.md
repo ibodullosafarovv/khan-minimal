@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 — 2026-12-13
+- Add original green-on-graphite focus icon in four Chrome sizes and display it in the popup.
+- Synchronize version metadata.
+
 ## 1.4.0 — 2026-12-13
 - Replace full-width exercise footer styling with floating controls.
 - Synchronize manifest, package metadata and popup version.
