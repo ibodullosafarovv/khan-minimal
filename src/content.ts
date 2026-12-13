@@ -18,6 +18,7 @@ function safe(el:Element,key:Feature):boolean {
 }
 function mark(el:Element,key:Feature){if(safe(el,key)) el.setAttribute('data-km-'+key,'');}
 function scan(){
+    markCalculatorUI();
  for(const [key] of features) document.querySelectorAll(`[data-km-${key}]`).forEach(el=>el.removeAttribute(`data-km-${key}`));
  for(const [key,selector] of Object.entries(rules)) document.querySelectorAll(selector).forEach(el=>mark(el,key as Feature));
  // Exact labels only, and only on optional, explicitly delineated interface regions.
@@ -34,3 +35,24 @@ let timer:ReturnType<typeof setTimeout>|undefined;
 const observer=new MutationObserver(()=>{if(!settings.enabled)return;clearTimeout(timer);timer=setTimeout(scan,100);});
 chrome.storage.local.get('settings',data=>{settings={...defaults,...data.settings};apply();observer.observe(document.body,{childList:true,subtree:true});});
 chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes.settings){settings={...defaults,...changes.settings.newValue};apply();}});
+
+/* Mark only exact calculator UI labels, never question text or answer choices. */
+function markCalculatorUI() {
+ const panel = document.querySelector('[data-testid="content-library-content-panel"]');
+ if (!panel || !document.querySelector('[data-testid="exercise-check-answer"]')) return;
+ panel.querySelectorAll('[data-km-calculator-notice],[data-km-calculator-toggle],[data-km-top-divider]').forEach(el => el.removeAttribute('data-km-calculator-notice'));
+ panel.querySelectorAll('[data-km-calculator-toggle],[data-km-top-divider]').forEach(el => {el.removeAttribute('data-km-calculator-toggle');el.removeAttribute('data-km-top-divider');});
+ for (const el of panel.querySelectorAll('div,span,p')) {
+  if (/^You might need:\s*Calculator$/i.test((el.textContent || '').trim()) && !el.querySelector('button,input,[role="math"],.katex')) {
+   el.setAttribute('data-km-calculator-notice','');
+   const previous = el.previousElementSibling;
+   if (previous && previous.matches('hr,[role="separator"]')) previous.setAttribute('data-km-top-divider','');
+  }
+ }
+ for (const el of panel.querySelectorAll('button,[role="button"]')) {
+  if (/^(Show|Hide) Calculator$/i.test((el.textContent || '').trim())) el.setAttribute('data-km-calculator-toggle','');
+ }
+ const header = panel.querySelector('header:has([data-testid="content-library-content-title"])');
+ const next = header?.nextElementSibling;
+ if (next?.matches('hr,[role="separator"]')) next.setAttribute('data-km-top-divider','');
+}
