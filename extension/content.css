@@ -146,3 +146,69 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > 
 @media (max-width: 600px) {
  html[data-km-enable-navigation] [data-km-calculator-toggle] { bottom: 80px !important; inset-inline-start: 8px !important; }
 }
+
+/* Floating bottom controls, no full-width painted footer.
+   Keep the native controls in their original DOM and preserve event handlers. */
+html[data-km-enable-navigation] [data-testid="content-library-footer"] {
+ background: transparent !important;
+ border: 0 !important;
+ box-shadow: none !important;
+ overflow: visible !important;
+ pointer-events: none;
+}
+html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(div,section):has([data-testid="exercise-check-answer"]) {
+ background: transparent !important;
+ border-color: transparent !important;
+ box-shadow: none !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(button,a,[role="button"],[data-testid="progress-wrapper"]) {
+ pointer-events: auto;
+}
+html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+ position: fixed !important;
+ bottom: 24px !important;
+ inset-inline-start: 50% !important;
+ transform: translateX(-50%) !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-footer"] :is([data-testid="exercise-skip-button"],[data-testid="exercise-check-answer"],[data-testid="start-over-button"]) {
+ border-radius: 999px !important;
+ box-shadow: 0 3px 16px rgba(15,23,42,.12) !important;
+}
+html[data-km-enable-navigation] [data-testid="exercise-skip-button"],
+html[data-km-enable-navigation] [data-testid="start-over-button"] {
+ background: Canvas !important;
+ border: 1px solid rgba(100,116,139,.24) !important;
+}
+html[data-km-enable-navigation] [data-testid="start-over-button"] {
+ position: fixed !important;
+ inset-inline-start: 20px !important;
+ bottom: 24px !important;
+ z-index: 15 !important;
+}
+html[data-km-enable-navigation] [data-km-calculator-toggle] {
+ position: fixed !important;
+ inset-inline-start: 76px !important;
+ bottom: 24px !important;
+ z-index: 16 !important;
+}
+html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
+ position: fixed !important;
+ inset-inline-end: 144px !important;
+ bottom: 24px !important;
+ z-index: 15 !important;
+}
+html[data-km-enable-navigation] [data-testid="exercise-check-answer"] {
+ position: fixed !important;
+ inset-inline-end: 20px !important;
+ bottom: 24px !important;
+ z-index: 15 !important;
+}
+@media (max-width: 1000px) {
+ html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+ bottom: 90px !important;
+ max-width: calc(100vw - 32px) !important;
+ }
+}
+@media (max-width: 600px) {
+ html[data-km-enable-navigation] [data-km-calculator-toggle] { bottom: 150px !important; inset-inline-start: 12px !important; }
+}
