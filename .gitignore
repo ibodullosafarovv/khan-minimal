@@ -1,0 +1,9 @@
+node_modules/
+*.tsbuildinfo
+.DS_Store
+coverage/
+artifacts/
+*.zip
+.env
+.env.*
+!.env.example
