@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.5 — 2026-12-13
+- Replace outer-panel centering with inner exercise scroll-container centering based on observed DOM dimensions and semantic classes.
+- Use auto margins to allow overflowing questions to remain reachable.
+- Live rendering remains unverified.
+
 ## 1.4.4 — 2026-12-13
 - Center short exercises vertically within the content panel using flex auto margins, retaining top alignment on short viewports.
 - Live layout and long-question scrolling remain to be verified.

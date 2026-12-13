@@ -278,29 +278,18 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] :i
  box-shadow: none !important;
 }
 
-/* v1.4.4: center short exercises vertically, start-align overflowing content.
-   The footer retains its space in flow, and long questions remain scrollable. */
-html[data-km-enable-navigation] [data-testid="content-panel-wrapper"]:has([data-testid="exercise-check-answer"]) {
- min-height: 0 !important;
-}
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"]:has([data-testid="exercise-check-answer"]) {
+
+/* v1.4.5: center the observed inner exercise container, not its full-height ancestors.
+   Auto margins consume positive free space only, allowing tall questions to scroll. */
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom {
  display: flex !important;
  flex-direction: column !important;
- flex: 1 1 auto !important;
- min-height: 0 !important;
+ box-sizing: border-box !important;
+ overflow: auto !important;
 }
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"]:has([data-testid="exercise-check-answer"])
- > :not(header):not([data-testid="content-library-footer"]):not(:has([data-testid="content-library-footer"])):not([data-km-calculator-toggle]):not([data-testid="drawing-area"]):not([data-testid="desmos-calculator"]):not(hr):not([role="separator"]):not([data-km-calculator-notice]) {
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus):not(:has([data-testid="content-library-footer"])) {
+ flex: 0 0 auto !important;
  margin-block: auto !important;
- flex-shrink: 0 !important;
-}
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > [data-testid="content-library-footer"] {
- margin-block-start: 0 !important;
- flex-shrink: 0 !important;
-}
-@media (max-height: 650px) {
- html[data-km-enable-navigation] [data-testid="content-library-content-panel"]:has([data-testid="exercise-check-answer"])
- > :not(header):not([data-testid="content-library-footer"]):not(:has([data-testid="content-library-footer"])):not([data-km-calculator-toggle]):not([data-testid="drawing-area"]):not([data-testid="desmos-calculator"]):not(hr):not([role="separator"]):not([data-km-calculator-notice]) {
- margin-block: 0 !important;
- }
+ margin-inline: auto !important;
+ max-width: 100% !important;
 }
