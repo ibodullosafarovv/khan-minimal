@@ -85,3 +85,41 @@ html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
     zoom: 1;
   }
 }
+
+/* Floating progress HUD; preserve the native live counter and result indicators.
+   Keep it above the footer in normal stacking order and leave room for wrapping. */
+html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+  position: absolute !important;
+  inset-inline-start: 50% !important;
+  inset-inline-end: auto !important;
+  bottom: calc(100% + 14px) !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: max-content !important;
+  max-width: calc(100vw - 40px) !important;
+  padding: 10px 18px !important;
+  border: 1px solid rgba(100,116,139,.24) !important;
+  border-radius: 999px !important;
+  background: Canvas !important;
+  color: CanvasText !important;
+  box-shadow: 0 5px 24px rgba(15,23,42,.12) !important;
+  z-index: 5 !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-footer"]:has([data-testid="progress-wrapper"]) {
+  position: relative;
+  overflow: visible !important;
+}
+html[data-km-enable-navigation] [data-testid="toggle-drawing-area"],
+html[data-km-enable-navigation] [data-testid="drawing-area"] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+    padding: 7px 10px !important;
+    border-radius: 18px !important;
+  }
+}
