@@ -30,7 +30,9 @@ function scan(){
   if(/^(try khanmigo|meet khanmigo)$/.test(label)) mark(el,'khanmigo');
  });
 }
-function apply(){for(const [key] of features) document.documentElement.toggleAttribute('data-km-enable-'+key,settings.enabled&&settings[key]); if(settings.enabled) scan();}
+function apply(){
+ document.documentElement.style.setProperty('--km-exercise-width',normalizeWidth(settings.exerciseWidth)+'px');
+for(const [key] of features) document.documentElement.toggleAttribute('data-km-enable-'+key,settings.enabled&&settings[key]); if(settings.enabled) scan();}
 let timer:ReturnType<typeof setTimeout>|undefined;
 const observer=new MutationObserver(()=>{if(!settings.enabled)return;clearTimeout(timer);timer=setTimeout(scan,100);});
 chrome.storage.local.get('settings',data=>{settings={...defaults,...data.settings};apply();observer.observe(document.body,{childList:true,subtree:true});});

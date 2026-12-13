@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 — 2026-12-13
+- Add a live exercise-width slider (560–1000 CSS px, default 760) to the popup.
+- Persist width locally and retain centering and responsive bounds.
+- Browser and TypeScript build verification pending.
+
 ## 1.5.1 — 2026-12-13
 - Cap the centered exercise reading column at 640 CSS pixels, with responsive width on smaller screens.
 - Keep exercise zoom and floating controls unchanged. Live rendering pending.

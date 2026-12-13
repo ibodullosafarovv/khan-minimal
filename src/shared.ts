@@ -10,6 +10,8 @@ const features = [
  ['spacing','Excessive whitespace','Reduce oversized vertical spacing']
 ] as const;
 type Feature = typeof features[number][0];
-type Settings = Record<Feature,boolean> & {enabled:boolean};
-const defaults = Object.assign({enabled:true},Object.fromEntries(features.map(([key])=>[key,true]))) as Settings;
+type Settings = Record<Feature,boolean> & {enabled:boolean;exerciseWidth:number};
+const defaults = Object.assign({enabled:true,exerciseWidth:760},Object.fromEntries(features.map(([key])=>[key,true]))) as Settings;
 declare const chrome: {runtime:{lastError?:{message?:string}};storage:{local:{get:(key:string,callback:(data:{settings?:Partial<Settings>})=>void)=>void;set:(data:{settings:Settings},callback?:()=>void)=>void};onChanged:{addListener:(callback:(changes:Record<string,{newValue?:Partial<Settings>}>,area:string)=>void)=>void}}};
+
+function normalizeWidth(value:unknown):number {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):760;}

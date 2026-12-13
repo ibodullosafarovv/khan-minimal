@@ -298,8 +298,8 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .e
    Cap the observed question wrapper, not the full-width exercise shell. */
 html[data-km-enable-navigation] [data-testid="content-library-content-panel"] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus):not(:has([data-testid="content-library-footer"])) {
  box-sizing: border-box !important;
- width: min(100%, 640px) !important;
- max-width: min(100%, 640px) !important;
+ width: min(100%, var(--km-exercise-width, 760px)) !important;
+ max-width: min(100%, var(--km-exercise-width, 760px)) !important;
  min-width: 0 !important;
  margin-inline: auto !important;
 }

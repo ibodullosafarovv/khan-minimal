@@ -10,7 +10,8 @@ const features = [
     ['illustrations', 'Decorative illustrations', 'Hide explicitly decorative images'],
     ['spacing', 'Excessive whitespace', 'Reduce oversized vertical spacing']
 ];
-const defaults = Object.assign({ enabled: true }, Object.fromEntries(features.map(([key]) => [key, true])));
+const defaults = Object.assign({ enabled: true, exerciseWidth: 760 }, Object.fromEntries(features.map(([key]) => [key, true])));
+function normalizeWidth(value) {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):760;}
 let current = { ...defaults };
 let ready = false;
 let saving = false;
@@ -21,6 +22,8 @@ const status = document.querySelector('#save-status');
 const all = document.querySelector('#all');
 const none = document.querySelector('#none');
 const reset = document.querySelector('#reset');
+const widthControl = document.querySelector('#exercise-width');
+const widthValue = document.querySelector('#width-value');
 const groups = [
  ['Layout', ['navigation','footer','spacing']],
  ['Distractions', ['donations','comments','khanmigo','recommendations']],
@@ -31,6 +34,7 @@ const symbols = {navigation:'▤',footer:'▁',spacing:'↕',donations:'♡',com
 function normalize(value) {
  const next = {...defaults};
  for (const key of ['enabled', ...features.map(([k])=>k)]) if (typeof value?.[key] === 'boolean') next[key] = value[key];
+ next.exerciseWidth=normalizeWidth(value?.exerciseWidth);
  return next;
 }
 function message(text, error=false) {
@@ -38,6 +42,9 @@ function message(text, error=false) {
  status.parentElement.classList.toggle('error',error);
 }
 function render(){
+ widthControl.value=String(current.exerciseWidth);
+ widthValue.textContent=current.exerciseWidth+' px';
+ widthControl.disabled=!ready||!current.enabled||!current.navigation;
  master.checked=current.enabled;
  master.disabled=!ready;
  root.classList.toggle('inactive',!current.enabled);
@@ -83,6 +90,7 @@ for(const [name,keys] of groups){
  section.append(heading,list);root.append(section);
 }
 for(const _ of features)document.querySelector('#meter').append(document.createElement('span'));
+widthControl.addEventListener('input',()=>{current.exerciseWidth=normalizeWidth(Number(widthControl.value));save();});
 master.addEventListener('change',()=>{current.enabled=master.checked;save();});
 all.addEventListener('click',()=>{for(const [key] of features)current[key]=true;save();});
 none.addEventListener('click',()=>{for(const [key] of features)current[key]=false;save();});

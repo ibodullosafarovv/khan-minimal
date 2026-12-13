@@ -8,6 +8,8 @@ const status = document.querySelector<HTMLElement>('#save-status')!;
 const all = document.querySelector<HTMLButtonElement>('#all')!;
 const none = document.querySelector<HTMLButtonElement>('#none')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+const widthControl = document.querySelector<HTMLInputElement>('#exercise-width')!;
+const widthValue = document.querySelector('#width-value')!;
 const groups: [string, Feature[]][] = [
  ['Layout', ['navigation','footer','spacing']],
  ['Distractions', ['donations','comments','khanmigo','recommendations']],
@@ -17,7 +19,8 @@ const names = {navigation:'Navigation & exercise controls',footer:'Site footer',
 const symbols = {navigation:'▤',footer:'▁',spacing:'↕',donations:'♡',comments:'≡',khanmigo:'✧',recommendations:'↗',rewards:'☆',illustrations:'◈'};
 function normalize(value?:Partial<Settings>) {
  const next = {...defaults};
- for (const key of (['enabled', ...features.map(([k])=>k)] as (keyof Settings)[])) if (typeof value?.[key] === 'boolean') next[key] = value![key]!;
+ for (const key of (['enabled', ...features.map(([k])=>k)] as ('enabled'|Feature)[])) if (typeof value?.[key] === 'boolean') next[key] = value![key]!;
+ next.exerciseWidth=normalizeWidth(value?.exerciseWidth);
  return next;
 }
 function message(text:string, error=false) {
@@ -25,6 +28,9 @@ function message(text:string, error=false) {
  status.parentElement!.classList.toggle('error',error);
 }
 function render(){
+ widthControl.value=String(current.exerciseWidth);
+ widthValue.textContent=current.exerciseWidth+' px';
+ widthControl.disabled=!ready||!current.enabled||!current.navigation;
  master.checked=current.enabled;
  master.disabled=!ready;
  root.classList.toggle('inactive',!current.enabled);
@@ -70,6 +76,7 @@ for(const [name,keys] of groups){
  section.append(heading,list);root.append(section);
 }
 for(const _ of features)document.querySelector('#meter')!.append(document.createElement('span'));
+widthControl.addEventListener('input',()=>{current.exerciseWidth=normalizeWidth(Number(widthControl.value));save();});
 master.addEventListener('change',()=>{current.enabled=master.checked;save();});
 all.addEventListener('click',()=>{for(const [key] of features)current[key]=true;save();});
 none.addEventListener('click',()=>{for(const [key] of features)current[key]=false;save();});

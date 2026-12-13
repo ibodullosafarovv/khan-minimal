@@ -10,7 +10,8 @@ const features = [
     ['illustrations', 'Decorative illustrations', 'Hide explicitly decorative images'],
     ['spacing', 'Excessive whitespace', 'Reduce oversized vertical spacing']
 ];
-const defaults = Object.assign({ enabled: true }, Object.fromEntries(features.map(([key]) => [key, true])));
+const defaults = Object.assign({ enabled: true, exerciseWidth: 760 }, Object.fromEntries(features.map(([key]) => [key, true])));
+function normalizeWidth(value) {return typeof value==='number'&&Number.isFinite(value)?Math.min(1000,Math.max(560,Math.round(value/20)*20)):760;}
 let settings = { ...defaults };
 const rules = {
     donations: '[data-testid="donate-banner"],[data-testid="donation-banner"],[data-test-id="donation-banner"],[data-testid="fundraising-banner"],a[href*="/donate"]',
@@ -53,7 +54,9 @@ function scan() {
             mark(el, 'khanmigo');
     });
 }
-function apply() { for (const [key] of features)
+function apply() {
+ document.documentElement.style.setProperty('--km-exercise-width',normalizeWidth(settings.exerciseWidth)+'px');
+ for (const [key] of features)
     document.documentElement.toggleAttribute('data-km-enable-' + key, settings.enabled && settings[key]); if (settings.enabled)
     scan(); }
 let timer;
