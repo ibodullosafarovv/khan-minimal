@@ -1,100 +1,118 @@
 <div align="center">
-  <img src="extension/icons/icon-128.png" width="96" height="96" alt="Khan Minimal icon">
-  <h1>Khan Minimal</h1>
-  <p><strong>Less interface. More learning.</strong></p>
-  <p>A distraction-free Chrome extension for Khan Academy.</p>
-  <p><code>TypeScript</code> · <code>Manifest V3</code> · <code>Local-first</code></p>
-  <p><a href="#installation">Install</a> · <a href="#features">Features</a> · <a href="#development">Development</a> · <a href="CHANGELOG.md">Changelog</a></p>
+  <img src="assets/readme-hero.svg" width="960" alt="Khan Minimal. Less interface. More learning.">
+  <br><br>
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;·&nbsp;
+  <a href="#the-workspace">The workspace</a> &nbsp;·&nbsp;
+  <a href="#development">Development</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+  <br><br>
+  <a href="https://github.com/ibodullosafarovv/khan-minimal/actions/workflows/check.yml"><img src="https://github.com/ibodullosafarovv/khan-minimal/actions/workflows/check.yml/badge.svg" alt="Build and test status"></a>
+  <br>
+  <sub>CHROME · MANIFEST V3 · TYPESCRIPT · LOCAL-FIRST</sub>
 </div>
 
 ---
 
-## Why Khan Minimal?
+## A space for learning
 
-Learning deserves your attention, not the interface around it. Khan Minimal transforms the existing Khan Academy experience into a quieter workspace with adjustable exercise sizing, a simplified header, and floating exercise controls.
+Khan Minimal removes unnecessary interface noise from Khan Academy, so the exercise becomes the center of the experience.
 
-It is a presentation layer, not a replacement for Khan Academy. Questions, answer checking, course progress, and calculator functionality remain owned by the original site.
+It is a reversible presentation layer. Your courses, answers, progress and calculator continue to belong to Khan Academy. No new account, backend or replacement learning platform.
 
-## Features
+## The workspace
 
-| Workspace | What changes |
+| Feature | Experience |
 | --- | --- |
-| Exercise layout | Centered questions and a configurable reading column |
-| Width control | 560–1000 CSS pixels, with an 820px default |
-| Navigation | Minimal white header and reduced exercise sidebar clutter |
-| Floating controls | Compact progress, restart, calculator, Skip and Check controls |
-| Focus filters | Nine independent switches for navigation, footer, spacing, donations, discussions, Khanmigo prompts, recommendations, rewards and illustrations |
-| Preferences | Local settings, master switch, bulk toggles and reset |
+| **Exercise canvas** | Centered questions with a reading width you can adjust from 560 to 1000 CSS pixels |
+| **Floating controls** | Compact progress, restart, Skip, Check and native calculator access |
+| **Minimal navigation** | Clean white header and reduced sidebar clutter |
+| **Focus mode** | Nine independent cleanup filters, with one master switch |
+| **Personal preferences** | Saved locally; bulk toggles, live width adjustment and reset |
 
-The floating calculator delegates clicks to the native calculator control rather than recreating its functionality.
+The default exercise width is 820px. The calculator proxy delegates clicks to the native control rather than implementing a new calculator.
+
+### Choose what stays
+
+The popup organizes nine filters into three groups:
+
+| Layout | Distractions | Visual noise |
+| --- | --- | --- |
+| Navigation & exercise controls | Donation banners | Points & badges |
+| Site footer | Comments & discussions | Decorative illustrations |
+| Exercise sizing & spacing | Khanmigo prompts | |
+| | Recommendations | |
+
+Pause Focus mode to restore the original interface without losing your preferences.
 
 ## Installation
 
-Khan Minimal is currently distributed as an unpacked development extension, not through the Chrome Web Store.
+Khan Minimal is currently an unpacked Chrome extension, not a Chrome Web Store listing.
 
 ```sh
 git clone https://github.com/ibodullosafarovv/khan-minimal.git
 cd khan-minimal
 ```
 
-1. Open `chrome://extensions` in Chrome.
+1. Open `chrome://extensions`.
 2. Enable **Developer mode**.
-3. Select **Load unpacked**.
-4. Choose the **extension/** folder containing `manifest.json`.
-5. Open or refresh Khan Academy. Pin Khan Minimal for quick access.
+3. Click **Load unpacked** and select the **extension/** directory.
+4. Refresh Khan Academy and pin the extension.
 
-Compiled JavaScript is included; Node.js is not required for installation.
+The repository includes compiled JavaScript, so Node.js is not required just to install it.
 
-### Updating
+### Update
 
 ```sh
 git pull
 ```
 
-Reload Khan Minimal in Chrome's extensions manager, then refresh Khan Academy. Changing preferences through the popup does not normally require an extension reload.
+Reload Khan Minimal in Chrome's extension manager, then refresh the page.
 
 ## Development
 
+Use Node.js 20 or newer.
+
 ```sh
 npm install
-npm run build
+npm run check
 ```
 
-| Path | Purpose |
+| Command | Purpose |
 | --- | --- |
-| `src/shared.ts` | Settings and defaults |
-| `src/content.ts` | Page integration and calculator proxy |
-| `src/popup.ts` | Popup interactions and preference storage |
-| `extension/content.css` | Reversible page styling |
-| `extension/popup.html` | Popup structure |
-| `extension/popup.css` | Popup design |
-| `extension/manifest.json` | Chrome extension configuration |
-| `CHANGELOG.md` | Development history |
+| `npm run build` | Compile content and popup scripts |
+| `npm test` | Run automated regression checks |
+| `npm run check` | Build and test |
+| `npm run package` | Build a versioned extension ZIP (requires `zip`) |
 
-After building, reload the extension and refresh the target page.
+Package output goes to `artifacts/`. Successful CI runs can also provide a downloadable archive.
 
-Run `npm test` to check the bundled scripts, settings, manifest and release metadata, or `npm run check` to build and test together. See the [browser verification guide](docs/TESTING.md), [architecture](docs/ARCHITECTURE.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release checklist](docs/RELEASING.md).
+```text
+src/           TypeScript source
+extension/     Installable Chrome extension
+tests/         Regression tests and isolated DOM harnesses
+scripts/       Release tooling
+assets/        Repository identity
+docs/          Engineering and release guides
+```
 
-Run `npm run package` to build the versioned extension ZIP (requires `zip`). Successful [GitHub Actions runs](https://github.com/ibodullosafarovv/khan-minimal/actions) also publish an extension archive.
+Read the [architecture](docs/ARCHITECTURE.md), [testing guide](docs/TESTING.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release checklist](docs/RELEASING.md) for details.
 
-## Privacy & permissions
+## Privacy by design
 
-- Uses Chrome local storage for preferences.
-- The manifest scopes content scripts to Khan Academy and requests the storage permission.
-- No backend, telemetry or account credentials are required by the extension's design.
+The extension uses Chrome local storage for preferences. Its manifest restricts content scripts to Khan Academy and requests storage permission. Khan Minimal does not have a separate backend or telemetry integration.
 
-## Compatibility & limitations
+Read the [privacy information](PRIVACY.md) and [security reporting policy](SECURITY.md).
 
-Khan Minimal depends on Khan Academy's DOM and English interface labels. Website updates may affect individual filters. Some layouts and controls are still undergoing testing; complete cross-course compatibility and a clean build of the current release have not been independently verified. Disable Focus mode or the relevant filter to restore the native interface if something breaks.
+## Compatibility
 
-## Contributing
+Khan Academy can change its DOM, and some filters depend on English UI labels. Automated fixture tests do not replace live browser testing. If a feature interferes with a lesson, disable the relevant filter or pause Focus mode.
 
-Useful bug reports include the extension version, browser version, affected page type, reproduction steps, and a screenshot with personal information removed. Prefer small, meaningful changes and document verification results. See the [changelog](CHANGELOG.md) for versioning conventions.
+For contributions, see [CONTRIBUTING.md](CONTRIBUTING.md). For current changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 <div align="center">
-  <strong>Built for learners who prefer a quieter workspace.</strong>
-  <br>
-  Independent project. Not affiliated with or endorsed by Khan Academy.
+  <img src="assets/logo.svg" width="44" height="44" alt="Khan Minimal mark">
+  <p><strong>Make room for learning.</strong></p>
+  <sub>An independent project. Not affiliated with or endorsed by Khan Academy.</sub>
 </div>
