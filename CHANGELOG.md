@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Refresh repository branding with an original SVG logo and hero banner; leave installed browser icons unchanged.
+- Validate stored page preferences, cancel queued scans when focus pauses, and hide native calculator controls only with a mounted proxy.
+- Add privacy, security, contribution and brand documentation.
+- Add reproducible ZIP staging, byte-for-byte archive validation and SHA-256 sidecar generation.
+- Expand regression coverage for malformed settings, pause races, calculator notice recognition, packaging and documentation links.
 - Correct TypeScript DOM iterable configuration and avoid a popup browser-global naming conflict.
 - Add dependency-free regression checks for settings, width, manifest assets and release metadata.
 - Document browser testing and release packaging. Full build and test execution pending.
