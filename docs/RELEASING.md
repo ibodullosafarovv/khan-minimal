@@ -4,7 +4,7 @@
 2. Complete the relevant checks in [TESTING.md](TESTING.md).
 3. Synchronize the manifest, package and popup versions.
 4. Add the release notes and verification limitations to the changelog.
-5. Package only the contents of the extension directory, with manifest.json at the archive root.
+5. Run `npm run package` (requires the `zip` command, available on macOS and typical Linux installations). The archive is written to `artifacts/khan-minimal-<version>.zip` with manifest.json at its root. CI also uploads the ZIP after successful verification.
 6. Install the resulting package as an unpacked extension after extracting it into a clean directory.
 7. Commit and tag the verified release using the matching version.
 
