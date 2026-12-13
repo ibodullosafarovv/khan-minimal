@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.2 — 2026-12-13
+- Restore readable navy header branding using a text wordmark in the native logo link.
+- Remove targeted exercise dividers and soften radio-answer layout, with hover and keyboard focus styling.
+- Retain 820px default width and native answer handlers. Live rendering remains unverified.
+
 ## 1.6.1 — 2026-12-13
 - Style global navigation with a white background and navy text/logo using known header anchors.
 - Change the default exercise width to 820 CSS px; preserve explicitly saved preferences.

@@ -321,10 +321,54 @@ html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-te
 html[data-km-enable-navigation] :is([data-testid="learn-menu-dropdown"],[data-testid="header-logo"],[data-testid="user-dropdown"],[data-testid="mobile-header-menu-button"]) :is(span,svg) {
  color: #102449 !important;
 }
-html[data-km-enable-navigation] [data-testid="header-logo"] svg {
- color: #102449 !important;
- fill: currentColor !important;
+/* Replace the white-on-navy native wordmark with a readable text wordmark.
+   The original anchor remains clickable and retains its accessible name. */
+html[data-km-enable-navigation] [data-testid="header-logo"] {
+ display: inline-flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ min-width: max-content !important;
+ text-decoration: none !important;
 }
-html[data-km-enable-navigation] [data-testid="header-logo"] svg [fill]:not([fill="none"]) {
- fill: #102449 !important;
+html[data-km-enable-navigation] [data-testid="header-logo"] > * {
+ display: none !important;
+}
+html[data-km-enable-navigation] [data-testid="header-logo"]::after {
+ content: "Khan Academy";
+ color: #102449;
+ font: 700 18px/1.2 system-ui, sans-serif;
+ letter-spacing: -.5px;
+}
+
+/* v1.6.2: remove worksheet dividers and give native radio options breathing room.
+   Scope styling to radio answer groups; leave graphs, tables and other widgets alone. */
+html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) {
+ border-block-start: 0 !important;
+}
+html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) > :not(.framework-perseus):not(:has(.framework-perseus)) :is(hr,[role="separator"]),
+html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) > :is(hr,[role="separator"]) {
+ display: none !important;
+}
+html[data-km-enable-navigation] .framework-perseus :is([role="radiogroup"],ul):has([role="radio"],input[type="radio"]) {
+ border-block: 0 !important;
+}
+html[data-km-enable-navigation] .framework-perseus :is([role="radiogroup"],ul):has([role="radio"],input[type="radio"]) > :is(li,div):has([role="radio"],input[type="radio"]) {
+ border: 0 !important;
+ margin-block: 8px !important;
+ border-radius: 12px !important;
+}
+html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])) {
+ border-block-color: transparent !important;
+ border-radius: 12px !important;
+ transition: background-color .16s ease, box-shadow .16s ease;
+}
+html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])):not([aria-checked="true"]):not(:has(input:checked)):not([aria-disabled="true"]):hover {
+ background-color: rgba(24,101,242,.045) !important;
+}
+html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])):focus-visible {
+ outline: 2px solid #1865f2 !important;
+ outline-offset: 2px;
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])) {transition:none!important}
 }
