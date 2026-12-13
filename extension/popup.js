@@ -18,7 +18,7 @@ let saving = false;
 let pending = false;
 const root = document.querySelector('#features');
 const master = document.querySelector('#master');
-const status = document.querySelector('#save-status');
+const saveStatus = document.querySelector('#save-status');
 const all = document.querySelector('#all');
 const none = document.querySelector('#none');
 const reset = document.querySelector('#reset');
@@ -38,8 +38,8 @@ function normalize(value) {
  return next;
 }
 function message(text, error=false) {
- status.textContent=text;
- status.parentElement.classList.toggle('error',error);
+ saveStatus.textContent=text;
+ saveStatus.parentElement.classList.toggle('error',error);
 }
 function render(){
  widthControl.value=String(current.exerciseWidth);
