@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Khan Minimal — Less interface. More learning.</title>
+  <desc id="desc">A graphite and mint project banner with a focus-book logo.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172a23"/><stop offset="1" stop-color="#101815"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#3c8e63" stop-opacity=".23"/><stop offset="1" stop-color="#3c8e63" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a7dac0" stroke-opacity=".045"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="958" height="318" rx="24" fill="url(#bg)" stroke="#30473b"/>
+  <rect x="2" y="2" width="956" height="316" rx="23" fill="url(#grid)"/>
+  <ellipse cx="155" cy="160" rx="270" ry="160" fill="url(#light)"/>
+  <g transform="translate(72 88) scale(1.125)">
+    <rect x="2" y="2" width="124" height="124" rx="28" fill="#14221b" stroke="#385b48" stroke-width="2"/>
+    <path d="M28 48V33Q28 28 33 28H48M80 28H95Q100 28 100 33V48M100 80V95Q100 100 95 100H80M48 100H33Q28 100 28 95V80" fill="none" stroke="#5bd69a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M64 49C56 43 46 41 37 43V79C48 77 57 80 64 86C71 80 80 77 91 79V43C82 41 72 43 64 49Z" fill="#c8f5da"/>
+    <path d="M64 49V86" stroke="#294c3b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 54C49 54 54 55 57 57M44 64C49 64 54 65 57 67M84 54C79 54 74 55 71 57M84 64C79 64 74 65 71 67" fill="none" stroke="#6dba91" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="260" y="102" font-size="15" font-weight="650" letter-spacing="3" fill="#76dca4">THE QUIETER WORKSPACE</text>
+    <text x="256" y="169" font-size="57" font-weight="750" letter-spacing="-2.8" fill="#f0f7f2">Khan Minimal<tspan fill="#76dca4">.</tspan></text>
+    <text x="260" y="211" font-size="23" fill="#b2cbbb">Less interface. More learning.</text>
+    <text x="260" y="250" font-size="15" fill="#86a293">CHROME EXTENSION  /  LOCAL-FIRST  /  REVERSIBLE</text>
+  </g>
+</svg>
