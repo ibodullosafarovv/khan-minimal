@@ -120,6 +120,12 @@ function syncCalculatorProxy() {
  panel.querySelectorAll('[data-km-calculator-toggle]').forEach(el=>el.setAttribute('data-km-native-calculator',''));
  const label=(native.textContent||'Calculator').trim();
  if(proxy.textContent!==label)proxy.textContent=label;
+ // Match the native label's computed typography, including its web font.
+ const nativeLabel=native.querySelector('[class*="wb-button-text"],[data-testid$="-inner-label"]') || native;
+ const typography=getComputedStyle(nativeLabel);
+ for(const property of ['font-family','font-size','font-weight','font-style','line-height','letter-spacing','text-transform','font-feature-settings','font-variation-settings']) {
+  proxy.style.setProperty(property,typography.getPropertyValue(property));
+ }
  proxy.disabled=native.disabled||native.getAttribute('aria-disabled')==='true';
  proxy.setAttribute('aria-expanded',String(/^Hide Calculator$/i.test(label)));
 }

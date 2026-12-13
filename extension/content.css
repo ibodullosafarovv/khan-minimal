@@ -366,7 +366,7 @@ html[data-km-enable-navigation] #km-floating-calculator {
  position:fixed; bottom:24px; left:72px; z-index:10000;
  box-sizing:border-box; height:40px; padding:0 16px;
  border:1px solid rgba(100,116,139,.24); border-radius:20px;
- background:#fff; color:#1865f2; font:600 14px system-ui,sans-serif;
+ background:#fff; color:#1865f2; font:inherit;
  box-shadow:0 3px 16px rgba(15,23,42,.12); cursor:pointer;
 }
 html[data-km-enable-navigation] #km-floating-calculator:disabled {opacity:.5;cursor:default}

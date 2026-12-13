@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.8 — 2026-12-13
+- Match floating calculator typography to the native calculator label's computed font properties instead of using system-ui.
+- Preserve proxy click behavior and positioning. Live rendering remains unverified.
+
 ## 1.6.7 — 2026-12-13
 - Remove obsolete calculator positioning and display overrides that compete with the proxy.
 - Hide all marked native calculator toggles while the proxy is active and respect native disabled state.
