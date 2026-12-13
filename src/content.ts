@@ -32,13 +32,22 @@ function scan(){
   if(/^(try khanmigo|meet khanmigo)$/.test(label)) mark(el,'khanmigo');
  });
 }
+// Treat malformed stored settings exactly like the popup does.
+function readPageSettings(value?:Partial<Settings>):Settings {
+ const next={...defaults};
+ for(const key of (['enabled', ...features.map(([key])=>key)] as ('enabled'|Feature)[])) {
+  if(typeof value?.[key]==='boolean')next[key]=value[key]!;
+ }
+ next.exerciseWidth=normalizeWidth(value?.exerciseWidth);
+ return next;
+}
 function apply(){
  document.documentElement.style.setProperty('--km-exercise-width',normalizeWidth(settings.exerciseWidth)+'px');
-for(const [key] of features) document.documentElement.toggleAttribute('data-km-enable-'+key,settings.enabled&&settings[key]); if(settings.enabled) scan(); else syncCalculatorProxy(); }
+for(const [key] of features) document.documentElement.toggleAttribute('data-km-enable-'+key,settings.enabled&&settings[key]); if(settings.enabled) scan(); else {clearTimeout(timer);timer=undefined;syncCalculatorProxy();} }
 let timer:ReturnType<typeof setTimeout>|undefined;
-const observer=new MutationObserver(()=>{if(!settings.enabled)return;clearTimeout(timer);timer=setTimeout(scan,100);});
-chrome.storage.local.get('settings',data=>{settings={...defaults,...data.settings};apply();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});
-chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes.settings){settings={...defaults,...changes.settings.newValue};apply();}});
+const observer=new MutationObserver(()=>{if(!settings.enabled)return;clearTimeout(timer);timer=setTimeout(()=>{timer=undefined;if(settings.enabled)scan();},100);});
+chrome.storage.local.get('settings',data=>{settings=readPageSettings(data.settings);apply();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});
+chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes.settings){settings=readPageSettings(changes.settings.newValue);apply();}});
 
 /* Mark only exact calculator UI labels, never question text or answer choices. */
 function markCalculatorUI() {
