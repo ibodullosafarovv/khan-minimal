@@ -4,7 +4,7 @@ let saving = false;
 let pending = false;
 const root = document.querySelector<HTMLElement>('#features')!;
 const master = document.querySelector<HTMLInputElement>('#master')!;
-const status = document.querySelector<HTMLElement>('#save-status')!;
+const saveStatus = document.querySelector<HTMLElement>('#save-status')!;
 const all = document.querySelector<HTMLButtonElement>('#all')!;
 const none = document.querySelector<HTMLButtonElement>('#none')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
@@ -24,8 +24,8 @@ function normalize(value?:Partial<Settings>) {
  return next;
 }
 function message(text:string, error=false) {
- status.textContent=text;
- status.parentElement!.classList.toggle('error',error);
+ saveStatus.textContent=text;
+ saveStatus.parentElement!.classList.toggle('error',error);
 }
 function render(){
  widthControl.value=String(current.exerciseWidth);
