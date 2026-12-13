@@ -20,8 +20,11 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run check
       - run: node scripts/package.cjs
+      - run: npm run verify-package
       - uses: actions/upload-artifact@v4
         with:
           name: khan-minimal-extension
-          path: artifacts/*.zip
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
           if-no-files-found: error
