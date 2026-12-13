@@ -83,8 +83,9 @@ npm run check
 | `npm test` | Run automated regression checks |
 | `npm run check` | Build and test |
 | `npm run package` | Build a versioned extension ZIP (requires `zip`) |
+| `npm run verify-package` | Compare packaged assets and generate SHA-256 checksum (requires `unzip`) |
 
-Package output goes to `artifacts/`. Successful CI runs can also provide a downloadable archive.
+Package output goes to `artifacts/`. Successful CI runs can also provide a downloadable archive and checksum. See the [visual identity guide](docs/BRAND.md) for the repository logo and banner.
 
 ```text
 src/           TypeScript source
