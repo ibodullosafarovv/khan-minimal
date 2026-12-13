@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4 — 2026-12-13
+- Show the floating calculator only when the native calculator-needed notice is detected; retain the close control if already open.
+- Live question transitions remain unverified.
+
 ## 1.6.3 — 2026-12-13
 - Restore the original graphical Khan Academy logo in the native header link.
 - Apply a navy monochrome filter for contrast on white without rewriting SVG paths.

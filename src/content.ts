@@ -42,17 +42,21 @@ chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes
 function markCalculatorUI() {
  const panel = document.querySelector('[data-testid="content-library-content-panel"]');
  if (!panel || !document.querySelector('[data-testid="exercise-check-answer"]')) return;
+ panel.removeAttribute('data-km-calculator-needed');
  panel.querySelectorAll('[data-km-calculator-notice],[data-km-calculator-toggle],[data-km-top-divider]').forEach(el => el.removeAttribute('data-km-calculator-notice'));
  panel.querySelectorAll('[data-km-calculator-toggle],[data-km-top-divider]').forEach(el => {el.removeAttribute('data-km-calculator-toggle');el.removeAttribute('data-km-top-divider');});
  for (const el of panel.querySelectorAll('div,span,p')) {
   if (/^You might need:\s*Calculator$/i.test((el.textContent || '').trim()) && !el.querySelector('button,input,[role="math"],.katex')) {
    el.setAttribute('data-km-calculator-notice','');
+   panel.setAttribute('data-km-calculator-needed','');
    const previous = el.previousElementSibling;
    if (previous && previous.matches('hr,[role="separator"]')) previous.setAttribute('data-km-top-divider','');
   }
  }
  for (const el of panel.querySelectorAll('button,[role="button"]')) {
-  if (/^(Show|Hide) Calculator$/i.test((el.textContent || '').trim())) el.setAttribute('data-km-calculator-toggle','');
+  const label=(el.textContent || '').trim();
+  el.toggleAttribute('data-km-calculator-open',/^Hide Calculator$/i.test(label));
+  if (/^(Show|Hide) Calculator$/i.test(label)) el.setAttribute('data-km-calculator-toggle','');
  }
  const header = panel.querySelector('header:has([data-testid="content-library-content-title"])');
  const next = header?.nextElementSibling;

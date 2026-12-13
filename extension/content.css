@@ -362,3 +362,9 @@ html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(
 @media(prefers-reduced-motion:reduce) {
  html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])) {transition:none!important}
 }
+
+/* v1.6.4: show the calculator only when the native question notice requests it.
+   Always allow closing an already-open calculator. */
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"]:not([data-km-calculator-needed]) [data-km-calculator-toggle]:not([data-km-calculator-open]) {
+ display: none !important;
+}
