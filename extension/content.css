@@ -327,7 +327,10 @@ html[data-km-enable-navigation] [data-testid="header-logo"] {
  color: #102449 !important;
 }
 html[data-km-enable-navigation] [data-testid="header-logo"] :is(svg,img) {
- filter: brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(2300%) hue-rotate(190deg) brightness(90%) contrast(95%) !important;
+ filter: none !important;
+}
+html[data-km-enable-navigation] [data-testid="header-logo"] svg :is([fill="#fff" i],[fill="#ffffff" i],[fill="white" i]) {
+ fill: #102449 !important;
 }
 
 /* v1.6.2: remove worksheet dividers and give native radio options breathing room.
@@ -365,6 +368,18 @@ html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(
 
 /* v1.6.4: show the calculator only when the native question notice requests it.
    Always allow closing an already-open calculator. */
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"]:not([data-km-calculator-needed]) [data-km-calculator-toggle]:not([data-km-calculator-open]) {
- display: none !important;
+
+
+/* Restore native calculator placement and avoid clipping its open panel.
+   The native button remains in flow with its original event handler. */
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [data-km-calculator-toggle] {
+ position: static !important;
+ inset: auto !important;
+ transform: none !important;
+ zoom: 1 !important;
+ z-index: auto !important;
+ margin-block: 12px !important;
+}
+html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [data-testid="desmos-calculator"] {
+ pointer-events: auto !important;
 }

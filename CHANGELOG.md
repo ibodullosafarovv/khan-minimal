@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.5 — 2026-12-13
+- Remove whole-logo monochrome filter; recolor explicit white SVG fills only.
+- Restore native calculator button placement and remove unreliable conditional hiding pending live verification.
+- Live logo and calculator behavior remain unverified.
+
 ## 1.6.4 — 2026-12-13
 - Show the floating calculator only when the native calculator-needed notice is detected; retain the close control if already open.
 - Live question transitions remain unverified.
