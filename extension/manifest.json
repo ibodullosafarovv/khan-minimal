@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Khan Minimal",
-  "version": "1.4.5",
+  "version": "1.5.0",
   "description": "A quieter Khan Academy, with reversible interface cleanup.",
   "permissions": [
     "storage"

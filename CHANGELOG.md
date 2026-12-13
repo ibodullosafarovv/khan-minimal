@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2026-12-13
+- Redesign popup with grouped controls, animated switches and filter meter.
+- Add bulk controls, initialization guard, serialized preference writes and save-error feedback.
+- Keep existing setting keys and exercise styles. Browser and build verification pending.
+
 ## 1.4.5 — 2026-12-13
 - Replace outer-panel centering with inner exercise scroll-container centering based on observed DOM dimensions and semantic classes.
 - Use auto margins to allow overflowing questions to remain reachable.

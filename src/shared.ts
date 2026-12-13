@@ -12,4 +12,4 @@ const features = [
 type Feature = typeof features[number][0];
 type Settings = Record<Feature,boolean> & {enabled:boolean};
 const defaults = Object.assign({enabled:true},Object.fromEntries(features.map(([key])=>[key,true]))) as Settings;
-declare const chrome: {storage:{local:{get:(key:string,callback:(data:{settings?:Partial<Settings>})=>void)=>void;set:(data:{settings:Settings},callback?:()=>void)=>void};onChanged:{addListener:(callback:(changes:Record<string,{newValue?:Partial<Settings>}>,area:string)=>void)=>void}}};
+declare const chrome: {runtime:{lastError?:{message?:string}};storage:{local:{get:(key:string,callback:(data:{settings?:Partial<Settings>})=>void)=>void;set:(data:{settings:Settings},callback?:()=>void)=>void};onChanged:{addListener:(callback:(changes:Record<string,{newValue?:Partial<Settings>}>,area:string)=>void)=>void}}};
