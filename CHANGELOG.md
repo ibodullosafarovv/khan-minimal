@@ -10,6 +10,9 @@
 - Add dependency-free regression checks for settings, width, manifest assets and release metadata.
 - Document browser testing and release packaging. Full build and test execution pending.
 
+## 1.7.0 — 2026-12-23
+- Preserve the minimal exercise shell across answer feedback and next-question transitions. Live browser verification pending.
+
 ## 1.6.9 — 2026-12-23
 - Restrict floating footer controls to the Check-answer state and restore native feedback layout when that control disappears.
 - Live browser verification pending.
