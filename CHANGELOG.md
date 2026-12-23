@@ -10,6 +10,12 @@
 - Add dependency-free regression checks for settings, width, manifest assets and release metadata.
 - Document browser testing and release packaging. Full build and test execution pending.
 
+## 1.7.1 — 2026-12-23
+- Keep footer buttons consistently rounded across native answer states; avoid shape transitions, hard-coded action widths, and independently fixed controls.
+- Preserve native feedback layout, answer-result borders, keyboard focus, and drawing controls.
+- Stabilize exercise sizing and sidebar cleanup; retain native calculator access on narrow windows.
+- Live Khan Academy verification pending.
+
 ## 1.7.0 — 2026-12-23
 - Preserve the minimal exercise shell across answer feedback and next-question transitions. Live browser verification pending.
 

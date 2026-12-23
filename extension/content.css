@@ -19,22 +19,23 @@ html[data-km-enable-navigation] header:has([data-testid="content-library-content
   display: none !important;
 }
 
-/* Remove the sidebar branch at the layout boundary, not the exercise branch.
-   The observed IDs are anchors; the enclosing layout is inferred. */
+/* Hide only sidebar branches; do not depend on the current action button.
+   Avoid nested :has(), which browsers reject. */
 html[data-km-enable-navigation]:has([data-testid="content-panel-wrapper"])
-  :is(div,section,aside):has(> :has([data-testid="learnable-content-cells"])):has(> :is([data-testid="content-panel-wrapper"],:has([data-testid="content-panel-wrapper"])))
-  > :has([data-testid="learnable-content-cells"]):not(:has([data-testid="content-panel-wrapper"])):not([data-testid="content-panel-wrapper"]),
-html[data-km-enable-navigation]:has([data-testid="content-panel-wrapper"]) [data-testid="sidebar-close"] {
-  display: none !important;
+ :is(div,aside,section):has([data-testid="learnable-content-cells"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="content-library-footer"],.framework-perseus,[data-testid="header-logo"],[role="dialog"],[role="alert"],[role="status"])),
+html[data-km-enable-navigation]:has([data-testid="content-panel-wrapper"])
+ :is(div,aside,section):has([data-testid="course-previous-nav"]):has([data-testid="course-next-nav"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="content-library-footer"],.framework-perseus,[data-testid="header-logo"],[role="dialog"],[role="alert"],[role="status"])),
+html[data-km-enable-navigation]:has([data-testid="content-panel-wrapper"])
+ [data-testid="sidebar-close"] {
+ display: none !important;
 }
-html[data-km-enable-navigation]:has([data-testid="content-panel-wrapper"])
-  :is(div,section):has(> :has([data-testid="learnable-content-cells"])):has(> :is([data-testid="content-panel-wrapper"],:has([data-testid="content-panel-wrapper"])))
-  > :is([data-testid="content-panel-wrapper"],:has([data-testid="content-panel-wrapper"])):not(:has([data-testid="learnable-content-cells"])) {
-  flex: 1 1 0% !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  grid-column: 1 / -1 !important;
+html[data-km-enable-navigation] [data-testid="content-panel-wrapper"] {
+ flex: 1 1 auto !important;
+ width: 100% !important;
+ max-width: none !important;
+ min-width: 0 !important;
+ margin-inline: auto !important;
+ grid-column: 1 / -1 !important;
 }
 
 /* Streak and skill-level banner: never hide the header, sidebar or exercise. */
@@ -50,213 +51,85 @@ html[data-km-enable-navigation] header:has([data-testid="content-library-content
 html[data-km-enable-navigation] [data-testid="content-library-content-title"] {
   display: none !important;
 }
-/* Take the actual sidebar out of layout even if its contents are collapsed.
-   Match the observed sidebar controls, never a branch containing the exercise. */
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"])
-  :is(div,aside,section):has([data-testid="course-previous-nav"]):has([data-testid="course-next-nav"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],:is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]),[data-testid="header-logo"],[data-testid="content-library-footer"])),
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"])
-  :is(div,aside,section):has([data-testid="sidebar-close"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],:is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]),[data-testid="header-logo"],[data-testid="content-library-footer"])) {
-  display: none !important;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"])
-  [data-testid="content-panel-wrapper"] {
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin-inline: auto !important;
-  grid-column: 1 / -1 !important;
-}
-/* Enlarge the exercise panel without scaling the global header.
-   CSS zoom preserves normal layout flow; footer stays at its original scale. */
-html[data-km-enable-spacing]:has([data-testid="content-library-footer"])
-  [data-testid="content-library-content-panel"] {
+/* Keep exercise magnification stable through feedback and next-question
+   transitions. Never enlarge unrelated video or article panels. */
+@media (min-width: 801px) {
+ html[data-km-enable-spacing] [data-testid="content-library-content-panel"]:has(.exercise-chrome-content-for-mobile-zoom,.framework-perseus) {
   zoom: 1.1;
-}
-html[data-km-enable-spacing]:has([data-testid="content-library-footer"])
-  [data-testid="content-library-content-panel"] [data-testid="content-library-footer"] {
+ }
+ html[data-km-enable-spacing] [data-testid="content-library-content-panel"]:has(.exercise-chrome-content-for-mobile-zoom,.framework-perseus) [data-testid="content-library-footer"] {
   zoom: 0.9090909091;
-}
-@media (max-width: 800px) {
-  html[data-km-enable-spacing]:has([data-testid="content-library-footer"])
-    [data-testid="content-library-content-panel"],
-  html[data-km-enable-spacing]:has([data-testid="content-library-footer"])
-    [data-testid="content-library-content-panel"] [data-testid="content-library-footer"] {
-    zoom: 1;
-  }
+ }
 }
 
-/* Floating progress HUD; preserve the native live counter and result indicators.
-   Keep it above the footer in normal stacking order and leave room for wrapping. */
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
-  position: absolute !important;
-  inset-inline-start: 50% !important;
-  inset-inline-end: auto !important;
-  bottom: calc(100% + 14px) !important;
-  transform: translateX(-50%) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  width: max-content !important;
-  max-width: calc(100vw - 40px) !important;
-  padding: 10px 18px !important;
-  border: 1px solid rgba(100,116,139,.24) !important;
-  border-radius: 999px !important;
-  background: Canvas !important;
-  color: CanvasText !important;
-  box-shadow: 0 5px 24px rgba(15,23,42,.12) !important;
-  z-index: 5 !important;
+/* One footer treatment for all native exercise states. Keep the controls in
+   their original layout group; no fixed offsets, forced display, or clipped
+   height. Unknown/renamed submit and continue buttons inherit the same shape.
+   The native result panel retains its feedback colors and interactive content. */
+html[data-km-enable-navigation] [data-testid="content-library-footer"] {
+ --km-control-radius: 999px;
+ --km-control-shadow: 0 3px 16px rgba(15,23,42,.10);
 }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"]:has([data-testid="progress-wrapper"]) {
-  position: relative;
-  overflow: visible !important;
-}
-html[data-km-enable-navigation] [data-testid="toggle-drawing-area"],
-html[data-km-enable-navigation] [data-testid="drawing-area"] {
-  display: none !important;
-}
-@media (max-width: 600px) {
-  html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
-    padding: 7px 10px !important;
-    border-radius: 18px !important;
-  }
-}
-
-/* Calculator access stays native; move only its toggle. */
-html[data-km-enable-navigation] [data-km-calculator-notice],
-html[data-km-enable-navigation] [data-km-top-divider] {
- display: none !important;
-}
-
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > hr:first-of-type,
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > [role="separator"]:first-of-type {
- display: none !important;
-}
-@media (max-width: 600px) {
- 
-}
-
-/* Floating bottom controls, no full-width painted footer.
-   Keep the native controls in their original DOM and preserve event handlers. */
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] {
- background: transparent !important;
- border: 0 !important;
- box-shadow: none !important;
- overflow: visible !important;
- pointer-events: none;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] :is(div,section):has([data-testid="content-library-footer"]) {
+html[data-km-enable-navigation] [data-testid="content-library-footer"]:has([data-testid="progress-wrapper"]):not(:has([role="alert"],[role="status"],[aria-live="assertive"])) {
  background: transparent !important;
  border-color: transparent !important;
  box-shadow: none !important;
 }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] :is(button,a,[role="button"],[data-testid="progress-wrapper"]) {
- pointer-events: auto;
+html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(button,[role="button"]):not(:where([data-testid="progress-wrapper"] *,[role="dialog"] *,[role="menu"] *)),
+html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"]) {
+ box-sizing: border-box;
+ border-radius: var(--km-control-radius, 999px) !important;
+ min-height: 40px;
+ max-width: 100%;
+ /* Don't animate shape: React may replace the button or its classes on Check. */
+ transition-property: background-color,color,border-color,box-shadow,opacity !important;
 }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
- position: fixed !important;
- bottom: 24px !important;
- inset-inline-start: 50% !important;
- transform: translateX(-50%) !important;
+html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"]) {
+ box-shadow: var(--km-control-shadow, 0 3px 16px rgba(15,23,42,.10)) !important;
 }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] :is([data-testid="exercise-skip-button"],:is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]),[data-testid="start-over-button"]) {
- border-radius: 999px !important;
- box-shadow: 0 3px 16px rgba(15,23,42,.12) !important;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="exercise-skip-button"],
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="start-over-button"] {
- background: Canvas !important;
- border: 1px solid rgba(100,116,139,.24) !important;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="start-over-button"] {
- position: fixed !important;
- inset-inline-start: 20px !important;
- bottom: 24px !important;
- z-index: 15 !important;
-}
-
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="exercise-skip-button"] {
- position: fixed !important;
- inset-inline-end: 144px !important;
- bottom: 24px !important;
- z-index: 15 !important;
-}
-html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]) {
- position: fixed !important;
- inset-inline-end: 20px !important;
- bottom: 24px !important;
- z-index: 15 !important;
-}
-@media (max-width: 1000px) {
- html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
- bottom: 90px !important;
- max-width: calc(100vw - 32px) !important;
- }
-}
-@media (max-width: 600px) {
- 
-}
-
-/* v1.4.2: consistent floating controls. Keep keyboard focus visible. */
-html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="content-library-content-panel"] [tabindex="-1"]):focus:not(:focus-visible) {
- outline: none !important;
-}
-html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]):focus-visible {
+html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(button,[role="button"]):focus-visible {
  outline: 2px solid #1865f2 !important;
- outline-offset: -2px !important;
+ outline-offset: 2px;
 }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) :is(:is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]),[data-testid="exercise-skip-button"],[data-testid="start-over-button"], [data-testid="content-library-footer"] [data-testid="progress-wrapper"]) {
- box-sizing: border-box !important;
- height: 40px !important;
- min-height: 40px !important;
- max-height: 40px !important;
- border-radius: 20px !important;
- margin: 0 !important;
- display: inline-flex !important;
- align-items: center !important;
- justify-content: center !important;
- padding-block: 0 !important;
- box-shadow: 0 3px 16px rgba(15,23,42,.12) !important;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="start-over-button"] {
- width: 40px !important; min-width: 40px !important; padding: 0 !important;
- inset-inline-start: 20px !important; bottom: 24px !important;
-}
-html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-next-question"],[data-testid="exercise-next-question-button"]) {
- width: 120px !important; min-width: 120px !important;
- inset-inline-end: 20px !important; bottom: 24px !important;
-}
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="exercise-skip-button"] {
- width: 76px !important; min-width: 76px !important;
- inset-inline-end: 152px !important; bottom: 24px !important;
-}
-
-@media (min-width: 801px) {
- 
+html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+ box-sizing: border-box;
+ max-width: 100%;
+ min-width: 0;
+ flex-wrap: wrap;
+ gap: 8px;
+ padding: 8px 14px;
+ border: 1px solid rgba(100,116,139,.24);
+ border-radius: var(--km-control-radius);
+ background: Canvas;
+ color: CanvasText;
+ box-shadow: var(--km-control-shadow);
 }
 @media (max-width: 1000px) {
- html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
- height: auto !important; max-height: none !important; padding-block: 8px !important;
+ html[data-km-enable-navigation] [data-testid="content-library-footer"],
+ html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(div,section):has(> :is(button,[role="button"],[data-testid="progress-wrapper"])) {
+  flex-wrap: wrap;
+  min-width: 0;
  }
 }
 @media (max-width: 600px) {
- 
+ html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+  padding: 6px 10px;
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(button,[role="button"]) {
+  transition: none !important;
+ }
 }
 
-/* v1.4.3: suppress only structural exercise-panel focus rings.
-   Interactive descendants retain their own keyboard focus indicators. */
-html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]),
-html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]):is(:focus,:focus-visible,:focus-within) {
- outline: none !important;
- box-shadow: none !important;
-}
-html[data-km-enable-navigation] [data-testid="content-library-content-panel"] :is(div,section,main,article)[tabindex="-1"]:not([role="button"],[role="radio"],[role="checkbox"],[role="textbox"]):is(:focus,:focus-visible) {
- outline: none !important;
- box-shadow: none !important;
-}
+/* Calculator access stays native; retain its notice when the proxy is not
+   visible (e.g. compact windows or feedback without an active calculator). */
+html[data-km-enable-navigation] [data-km-top-divider] { display: none !important; }
 
+/* Keep keyboard focus on actual controls and preserve programmatic focus. */
+html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"]):focus:not(:focus-visible) {
+ outline: none !important;
+}
 
 /* v1.4.5: center the observed inner exercise container, not its full-height ancestors.
    Auto margins consume positive free space only, allowing tall questions to scroll. */
@@ -317,25 +190,16 @@ html[data-km-enable-navigation] [data-testid="header-logo"] svg :is([fill="#fff"
 html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) {
  border-block-start: 0 !important;
 }
-html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) > :not(.framework-perseus):not(:has(.framework-perseus)) :is(hr,[role="separator"]),
-html[data-km-enable-navigation] .exercise-chrome-content-for-mobile-zoom > :has(.framework-perseus) > :is(hr,[role="separator"]) {
- display: none !important;
-}
-html[data-km-enable-navigation] .framework-perseus :is([role="radiogroup"],ul):has([role="radio"],input[type="radio"]) {
- border-block: 0 !important;
-}
 html[data-km-enable-navigation] .framework-perseus :is([role="radiogroup"],ul):has([role="radio"],input[type="radio"]) > :is(li,div):has([role="radio"],input[type="radio"]) {
- border: 0 !important;
  margin-block: 8px !important;
  border-radius: 12px !important;
 }
 html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])) {
- border-block-color: transparent !important;
  border-radius: 12px !important;
  transition: background-color .16s ease, box-shadow .16s ease;
 }
 html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])):not([aria-checked="true"]):not(:has(input:checked)):not([aria-disabled="true"]):hover {
- background-color: rgba(24,101,242,.045) !important;
+ background-color: rgba(24,101,242,.045);
 }
 html[data-km-enable-navigation] .framework-perseus :is([role="radio"],label:has(input[type="radio"])):focus-visible {
  outline: 2px solid #1865f2 !important;
@@ -351,29 +215,28 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [d
  pointer-events: auto !important;
 }
 
-/* v1.6.6: native calculator handler, independent floating presentation. */
-#km-floating-calculator { display:none; }
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) #km-floating-calculator {
- display:inline-flex; align-items:center; justify-content:center;
- position:fixed; bottom:24px; left:72px; z-index:10000;
- box-sizing:border-box; height:40px; padding:0 16px;
- border:1px solid rgba(100,116,139,.24); border-radius:20px;
- background:#fff; color:#1865f2; font:inherit;
- box-shadow:0 3px 16px rgba(15,23,42,.12); cursor:pointer;
-}
-html[data-km-enable-navigation] #km-floating-calculator:disabled {opacity:.5;cursor:default}
-html[data-km-enable-navigation] #km-floating-calculator:focus-visible {outline:2px solid #1865f2;outline-offset:2px}
-@media(max-width:600px){html[data-km-enable-navigation] #km-floating-calculator{bottom:150px;left:12px}}
+/* Keep the desktop calculator proxy, but use the original native toggle
+   on narrower viewports. Reserve space for the proxy in the footer. */
+#km-floating-calculator { display: none; }
 html[data-km-enable-navigation] [data-testid="header-logo"] svg [data-km-logo-detail] {fill:#fff !important;}
-
-/* Native controls are hidden only while a working proxy is mounted. */
-html[data-km-enable-navigation]:has([data-testid="content-library-footer"]):has(#km-floating-calculator) [data-testid="content-library-content-panel"] [data-km-native-calculator] {
- display: none !important;
+@media (min-width: 1100px) {
+ html[data-km-enable-navigation]:has([data-testid="content-library-footer"]) #km-floating-calculator {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: fixed; bottom: 24px; inset-inline-start: 20px; z-index: 10000;
+  box-sizing: border-box; min-height: 40px; max-width: 172px; padding: 0 16px;
+  border: 1px solid rgba(100,116,139,.24); border-radius: 999px;
+  background: Canvas; color: #1865f2; font: inherit;
+  box-shadow: 0 3px 16px rgba(15,23,42,.10); cursor: pointer;
+ }
+ html[data-km-enable-navigation]:has(#km-floating-calculator) [data-testid="content-library-footer"] {
+  padding-inline-start: 200px !important;
+ }
+ html[data-km-enable-navigation]:has([data-testid="content-library-footer"]):has(#km-floating-calculator) [data-testid="content-library-content-panel"] [data-km-native-calculator] {
+  display: none !important;
+ }
+ html[data-km-enable-navigation]:has([data-testid="content-library-footer"]):has(#km-floating-calculator) [data-km-calculator-notice] {
+  display: none !important;
+ }
+ html[data-km-enable-navigation] #km-floating-calculator:disabled { opacity: .5; cursor: default; }
+ html[data-km-enable-navigation] #km-floating-calculator:focus-visible { outline: 2px solid #1865f2; outline-offset: 2px; }
 }
-
-/* Keep the exercise shell stable across answer feedback and navigation. */
-html[data-km-enable-navigation]:has(.framework-perseus) [data-testid="content-panel-wrapper"] {
- flex: 1 1 auto !important; width: 100% !important; max-width: none !important; min-width: 0 !important; grid-column: 1 / -1 !important;
-}
-html[data-km-enable-navigation]:has(.framework-perseus) :is(div,aside,section):has([data-testid="sidebar-close"]):not(:has([data-testid="content-panel-wrapper"],[data-testid="content-library-content-panel"],[data-testid="content-library-footer"],.framework-perseus,[data-testid="header-logo"])) { display:none !important; }
-html[data-km-enable-navigation] [data-testid="content-library-footer"] { pointer-events:auto; }
