@@ -88,7 +88,7 @@ html[data-km-enable-spacing]:has([data-testid="exercise-check-answer"])
 
 /* Floating progress HUD; preserve the native live counter and result indicators.
    Keep it above the footer in normal stacking order and leave room for wrapping. */
-html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
   position: absolute !important;
   inset-inline-start: 50% !important;
   inset-inline-end: auto !important;
@@ -109,7 +109,7 @@ html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-tes
   box-shadow: 0 5px 24px rgba(15,23,42,.12) !important;
   z-index: 5 !important;
 }
-html[data-km-enable-navigation] [data-testid="content-library-footer"]:has([data-testid="progress-wrapper"]) {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"]:has([data-testid="progress-wrapper"]) {
   position: relative;
   overflow: visible !important;
 }
@@ -118,7 +118,7 @@ html[data-km-enable-navigation] [data-testid="drawing-area"] {
   display: none !important;
 }
 @media (max-width: 600px) {
-  html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+  html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
     padding: 7px 10px !important;
     border-radius: 18px !important;
   }
@@ -140,44 +140,44 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] > 
 
 /* Floating bottom controls, no full-width painted footer.
    Keep the native controls in their original DOM and preserve event handlers. */
-html[data-km-enable-navigation] [data-testid="content-library-footer"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] {
  background: transparent !important;
  border: 0 !important;
  box-shadow: none !important;
  overflow: visible !important;
  pointer-events: none;
 }
-html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(div,section):has([data-testid="exercise-check-answer"]) {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] :is(div,section):has([data-testid="exercise-check-answer"]) {
  background: transparent !important;
  border-color: transparent !important;
  box-shadow: none !important;
 }
-html[data-km-enable-navigation] [data-testid="content-library-footer"] :is(button,a,[role="button"],[data-testid="progress-wrapper"]) {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] :is(button,a,[role="button"],[data-testid="progress-wrapper"]) {
  pointer-events: auto;
 }
-html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
  position: fixed !important;
  bottom: 24px !important;
  inset-inline-start: 50% !important;
  transform: translateX(-50%) !important;
 }
-html[data-km-enable-navigation] [data-testid="content-library-footer"] :is([data-testid="exercise-skip-button"],[data-testid="exercise-check-answer"],[data-testid="start-over-button"]) {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] :is([data-testid="exercise-skip-button"],[data-testid="exercise-check-answer"],[data-testid="start-over-button"]) {
  border-radius: 999px !important;
  box-shadow: 0 3px 16px rgba(15,23,42,.12) !important;
 }
-html[data-km-enable-navigation] [data-testid="exercise-skip-button"],
-html[data-km-enable-navigation] [data-testid="start-over-button"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="exercise-skip-button"],
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="start-over-button"] {
  background: Canvas !important;
  border: 1px solid rgba(100,116,139,.24) !important;
 }
-html[data-km-enable-navigation] [data-testid="start-over-button"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="start-over-button"] {
  position: fixed !important;
  inset-inline-start: 20px !important;
  bottom: 24px !important;
  z-index: 15 !important;
 }
 
-html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="exercise-skip-button"] {
  position: fixed !important;
  inset-inline-end: 144px !important;
  bottom: 24px !important;
@@ -190,7 +190,7 @@ html[data-km-enable-navigation] [data-testid="exercise-check-answer"] {
  z-index: 15 !important;
 }
 @media (max-width: 1000px) {
- html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+ html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
  bottom: 90px !important;
  max-width: calc(100vw - 32px) !important;
  }
@@ -207,7 +207,7 @@ html[data-km-enable-navigation] :is([data-testid="content-panel-wrapper"],[data-
  outline: 2px solid #1865f2 !important;
  outline-offset: -2px !important;
 }
-html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"], [data-testid="content-library-footer"] [data-testid="progress-wrapper"]) {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) :is([data-testid="exercise-check-answer"],[data-testid="exercise-skip-button"],[data-testid="start-over-button"], [data-testid="content-library-footer"] [data-testid="progress-wrapper"]) {
  box-sizing: border-box !important;
  height: 40px !important;
  min-height: 40px !important;
@@ -220,7 +220,7 @@ html[data-km-enable-navigation] :is([data-testid="exercise-check-answer"],[data-
  padding-block: 0 !important;
  box-shadow: 0 3px 16px rgba(15,23,42,.12) !important;
 }
-html[data-km-enable-navigation] [data-testid="start-over-button"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="start-over-button"] {
  width: 40px !important; min-width: 40px !important; padding: 0 !important;
  inset-inline-start: 20px !important; bottom: 24px !important;
 }
@@ -228,7 +228,7 @@ html[data-km-enable-navigation] [data-testid="exercise-check-answer"] {
  width: 120px !important; min-width: 120px !important;
  inset-inline-end: 20px !important; bottom: 24px !important;
 }
-html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="exercise-skip-button"] {
  width: 76px !important; min-width: 76px !important;
  inset-inline-end: 152px !important; bottom: 24px !important;
 }
@@ -237,7 +237,7 @@ html[data-km-enable-navigation] [data-testid="exercise-skip-button"] {
  
 }
 @media (max-width: 1000px) {
- html[data-km-enable-navigation] [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
+ html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) [data-testid="content-library-footer"] [data-testid="progress-wrapper"] {
  height: auto !important; max-height: none !important; padding-block: 8px !important;
  }
 }
@@ -353,7 +353,7 @@ html[data-km-enable-navigation] [data-testid="content-library-content-panel"] [d
 
 /* v1.6.6: native calculator handler, independent floating presentation. */
 #km-floating-calculator { display:none; }
-html[data-km-enable-navigation] #km-floating-calculator {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]) #km-floating-calculator {
  display:inline-flex; align-items:center; justify-content:center;
  position:fixed; bottom:24px; left:72px; z-index:10000;
  box-sizing:border-box; height:40px; padding:0 16px;
@@ -367,6 +367,6 @@ html[data-km-enable-navigation] #km-floating-calculator:focus-visible {outline:2
 html[data-km-enable-navigation] [data-testid="header-logo"] svg [data-km-logo-detail] {fill:#fff !important;}
 
 /* Native controls are hidden only while a working proxy is mounted. */
-html[data-km-enable-navigation]:has(#km-floating-calculator) [data-testid="content-library-content-panel"] [data-km-native-calculator] {
+html[data-km-enable-navigation]:has([data-testid="exercise-check-answer"]):has(#km-floating-calculator) [data-testid="content-library-content-panel"] [data-km-native-calculator] {
  display: none !important;
 }
