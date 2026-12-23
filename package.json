@@ -1,6 +1,6 @@
 {
   "name": "khan-minimal",
-  "version": "1.6.9",
+  "version": "1.7.0",
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json --outFile extension/content.js && tsc --lib ES2020,DOM,DOM.Iterable --strict --target ES2020 --module none --outFile extension/popup.js src/shared.ts src/popup.ts",
