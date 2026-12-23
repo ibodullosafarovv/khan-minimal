@@ -9,6 +9,6 @@ test('native calculator hiding depends on both focus and mounted proxy',()=>{
  assert.match(matches[0][1],/:has\(#km-floating-calculator\)/);
 });
 test('proxy is independently positioned and retains keyboard focus styling',()=>{
- assert.match(css,/#km-floating-calculator\s*\{\s*display:none/);
+ assert.match(css,/#km-floating-calculator\s*\{\s*display:\s*none/);
  assert.match(css,/#km-floating-calculator:focus-visible\s*\{/);
 });
